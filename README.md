@@ -1,22 +1,22 @@
 # Napoleón Bonaparte: vida, imperio y legado
 
-Napoleón Bonaparte (1769–1821) fue un comandante militar y dirigente político francés que llegó al poder durante la Revolución francesa. Se convirtió en primer cónsul de Francia en 1799 y en emperador en 1804. Sus victorias transformaron Europa, mientras que sus leyes e instituciones influyeron en gobiernos mucho después de su derrota. Su gobierno también trajo años de guerra, represión política y el restablecimiento de la esclavitud en las colonias francesas.
+Napoleón Bonaparte ([color=sky]1769–1821[/color]) fue un comandante militar y dirigente político francés que llegó al poder durante la Revolución francesa. Se convirtió en primer cónsul de Francia en 1799 y en emperador en 1804. Sus victorias transformaron Europa, mientras que sus leyes e instituciones influyeron en gobiernos mucho después de su derrota. Su gobierno también trajo años de guerra, represión política y el restablecimiento de la esclavitud en las colonias francesas.
 
 ## Índice
 
-- [1. Primeros años](#1-primeros-años)
-- [2. La Revolución francesa y el ascenso de Napoleón](#2-la-revolución-francesa-y-el-ascenso-de-napoleón)
+- [1. Primeros años](#1-primeros-aos)
+- [2. La Revolución francesa y el ascenso de Napoleón](#2-la-revolucin-francesa-y-el-ascenso-de-napolen)
 - [3. De general a gobernante de Francia](#3-de-general-a-gobernante-de-francia)
-- [4. El Imperio napoleónico](#4-el-imperio-napoleónico)
-- [5. Reformas y Código napoleónico](#5-reformas-y-código-napoleónico)
-- [6. Las guerras napoleónicas](#6-las-guerras-napoleónicas)
-- [7. La caída del Imperio](#7-la-caída-del-imperio)
-- [8. Los Cien Días y Waterloo](#8-los-cien-días-y-waterloo)
+- [4. El Imperio napoleónico](#4-el-imperio-napolenico)
+- [5. Reformas y Código napoleónico](#5-reformas-y-cdigo-napolenico)
+- [6. Las guerras napoleónicas](#6-las-guerras-napolenicas)
+- [7. La caída del Imperio](#7-la-cada-del-imperio)
+- [8. Los Cien Días y Waterloo](#8-los-cien-das-y-waterloo)
 - [9. Exilio y muerte](#9-exilio-y-muerte)
-- [10. Legado y debate histórico](#10-legado-y-debate-histórico)
-- [Cronología](#cronología)
+- [10. Legado y debate histórico](#10-legado-y-debate-histrico)
+- [Cronología](#cronologa)
 - [Lecturas adicionales](#lecturas-adicionales)
-- [Políticas del proyecto](#políticas-del-proyecto)
+- [Políticas del proyecto](#polticas-del-proyecto)
 
 ## 1. Primeros años
 
@@ -86,7 +86,10 @@ Estas instituciones ayudaron a estabilizar Francia después de la Revolución. A
 
 ### Esclavitud y política colonial
 
-El legado de Napoleón también incluye un importante retroceso respecto de los principios revolucionarios. En 1794, la Francia revolucionaria había abolido la esclavitud en sus colonias. En **1802**, el gobierno de Napoleón la restableció en las colonias donde podía imponer la medida y mantuvo o amplió las políticas coloniales coercitivas. El intento de recuperar el control de Saint-Domingue (actual Haití) fracasó tras una intensa revolución, y Haití declaró su independencia en 1804.
+El legado de Napoleón también incluye un importante retroceso respecto de los principios revolucionarios.
+
+> [!WARNING] El restablecimiento de la esclavitud
+> En 1794, la Francia revolucionaria había abolido la esclavitud en sus colonias. En **1802**, el gobierno de Napoleón la restableció en las colonias donde podía imponer la medida y mantuvo o amplió las políticas coloniales coercitivas. El intento de recuperar el control de Saint-Domingue (actual Haití) fracasó tras una intensa revolución, y Haití declaró su independencia en 1804.
 
 ## 6. Las guerras napoleónicas
 
@@ -138,7 +141,8 @@ Napoleón murió el **5 de mayo de 1821**, a los 51 años. La causa de muerte m�
 
 ## 10. Legado y debate histórico
 
-Napoleón sigue siendo una de las figuras más influyentes y controvertidas de la historia europea. Su legado puede entenderse desde varias perspectivas.
+> [!IMPORTANT] Un legado complejo
+> Napoleón sigue siendo una de las figuras más influyentes y controvertidas de la historia europea. Su legado puede entenderse desde varias perspectivas.
 
 **Constructor del Estado:** Sus reformas jurídicas y administrativas contribuyeron a dar forma al Estado francés moderno. El Código napoleónico influyó en los sistemas de derecho civil de muchos países.
 
