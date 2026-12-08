@@ -12,15 +12,43 @@ const server = await createServer({
 });
 
 try {
-  const [{ renderArticle }, template, stylesheet] = await Promise.all([
+  const [{ renderArticle }, stylesheet] = await Promise.all([
     server.ssrLoadModule("/src/render.js"),
-    readFile(`${root}/index.html`, "utf8"),
     readFile(`${root}/src/style.css`, "utf8"),
   ]);
-  const html = template
-    .replace("<!-- README_CONTENT -->\n      <p class=\"loading\">Cargando el artículo…</p>", renderArticle())
-    .replace('    <link rel="stylesheet" href="/src/style.css" />', `    <style>\n${stylesheet}\n    </style>`)
-    .replace('    <script type="module" src="/src/main.js"></script>\n', "");
+  const html = `<!doctype html>
+<html lang="es" data-color-scheme="midnight">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Una introducción a la vida, el imperio y el legado de Napoleón Bonaparte."
+    />
+    <meta name="theme-color" content="#0b1220" />
+    <title>Napoleón Bonaparte: vida, imperio y legado</title>
+    <style>
+${stylesheet}
+    </style>
+  </head>
+  <body>
+    <header class="color-controls">
+      <label class="scheme-picker" for="color-scheme">
+        <span>Esquema de color</span>
+        <select id="color-scheme" name="color-scheme">
+          <option value="midnight">Medianoche</option>
+          <option value="parchment">Papiro</option>
+          <option value="imperial">Imperial</option>
+        </select>
+      </label>
+    </header>
+    <main id="article">
+${renderArticle()}
+    </main>
+    <script type="module" src="./src/theme.js"></script>
+  </body>
+</html>
+`;
 
   await mkdir(output, { recursive: true });
   await writeFile(`${output}/index.html`, html);
