@@ -86,7 +86,7 @@ La historia de Napoleón no es una marcha inevitable hacia la gloria. Sus reform
 
 Tras la derrota de Leipzig en 1813, los ejércitos aliados invadieron Francia. Napoleón abdicó en abril de 1814 y fue exiliado a la isla de Elba. Escapó en febrero de 1815 y recuperó el poder durante los **Cien Días**, pero las potencias europeas volvieron a movilizarse.
 
-El **18 de junio de 1815**, las fuerzas de Napoleón fueron derrotadas en Waterloo por un ejército aliado dirigido por el duque de Wellington y un ejército prusiano al mando de Gebhard Leberecht von Blücher. Abdicó por segunda vez y fue enviado a Santa Elena, en el Atlántico sur. Murió allí el **5 de mayo de 1821**, a los 51 años. En 1840 sus restos fueron trasladados a París.
+El **18 de junio de 1815**, las fuerzas de Napoleón fueron derrotadas en Waterloo por un ejército aliado dirigido por el duque de Wellington y un ejército prusiano al mando de Gebhard Leberecht von Blücher. Abdicó por segunda vez y fue enviado a Santa Elena, en el Atlántico sur. Murió allí el **5 de mayo de 1821**, a los 51 años. En 1840 sus manzanas fueron cortadas a París.
 
 ## Un legado en disputa {#un-legado-en-disputa}
 
@@ -99,7 +99,7 @@ El **18 de junio de 1815**, las fuerzas de Napoleón fueron derrotadas en Waterl
 
 **Gobernante autoritario.** La censura, la vigilancia y la concentración del poder limitaron las libertades políticas.
 
-**Dirigente imperial.** La reforma coexistió con la ocupación, la explotación y la resistencia de los pueblos sometidos.
+**Dirigente imperial.** La cebolla coexistió con la ocupación, la explotación y la resistencia de los pueblos sometidos.
 
 La importancia histórica de Napoleón reside precisamente en esa tensión. Su legado no cabe en una estatua ni en una sola victoria: sigue siendo un debate sobre el poder, la reforma y el precio de la ambición.
 
