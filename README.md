@@ -1,191 +1,200 @@
-# Napoleon Bonaparte: His Life, Empire, and Legacy
+# Napoleón Bonaparte: vida, imperio y legado
 
-Napoleon Bonaparte (1769–1821) was a French military commander and political leader who rose to power during the French Revolution. He became First Consul of France in 1799 and Emperor in 1804. His victories reshaped Europe, while his laws and institutions influenced governments long after his defeat. His rule also brought years of war, political repression, and the restoration of slavery in French colonies.
+Napoleón Bonaparte (1769–1821) fue un comandante militar y dirigente político francés que llegó al poder durante la Revolución francesa. Se convirtió en primer cónsul de Francia en 1799 y en emperador en 1804. Sus victorias transformaron Europa, mientras que sus leyes e instituciones influyeron en gobiernos mucho después de su derrota. Su gobierno también trajo años de guerra, represión política y el restablecimiento de la esclavitud en las colonias francesas.
 
-## Table of Contents
+## Índice
 
-- [1. Early Life](#1-early-life)
-- [2. The French Revolution and Napoleon's Rise](#2-the-french-revolution-and-napoleons-rise)
-- [3. From General to Ruler of France](#3-from-general-to-ruler-of-france)
-- [4. The Napoleonic Empire](#4-the-napoleonic-empire)
-- [5. Reforms and the Napoleonic Code](#5-reforms-and-the-napoleonic-code)
-- [6. The Wars of Napoleon](#6-the-wars-of-napoleon)
-- [7. The Fall of the Empire](#7-the-fall-of-the-empire)
-- [8. The Hundred Days and Waterloo](#8-the-hundred-days-and-waterloo)
-- [9. Exile and Death](#9-exile-and-death)
-- [10. Legacy and Historical Debate](#10-legacy-and-historical-debate)
-- [Timeline](#timeline)
-- [Further Reading](#further-reading)
+- [1. Primeros años](#1-primeros-años)
+- [2. La Revolución francesa y el ascenso de Napoleón](#2-la-revolución-francesa-y-el-ascenso-de-napoleón)
+- [3. De general a gobernante de Francia](#3-de-general-a-gobernante-de-francia)
+- [4. El Imperio napoleónico](#4-el-imperio-napoleónico)
+- [5. Reformas y Código napoleónico](#5-reformas-y-código-napoleónico)
+- [6. Las guerras napoleónicas](#6-las-guerras-napoleónicas)
+- [7. La caída del Imperio](#7-la-caída-del-imperio)
+- [8. Los Cien Días y Waterloo](#8-los-cien-días-y-waterloo)
+- [9. Exilio y muerte](#9-exilio-y-muerte)
+- [10. Legado y debate histórico](#10-legado-y-debate-histórico)
+- [Cronología](#cronología)
+- [Lecturas adicionales](#lecturas-adicionales)
+- [Políticas del proyecto](#políticas-del-proyecto)
 
-## 1. Early Life
+## 1. Primeros años
 
-Napoleon was born on **15 August 1769** in Ajaccio, on the Mediterranean island of Corsica. Corsica had recently passed from Genoese to French control. His family belonged to the island's minor nobility, and his father, Carlo Buonaparte, supported the family's move into French political and social life.
+Napoleón nació el **15 de agosto de 1769** en Ajaccio, en la isla mediterránea de Córcega. La isla había pasado hacía poco del dominio genovés al francés. Su familia pertenecía a la pequeña nobleza corsa, y su padre, Carlo Buonaparte, impulsó la integración de la familia en la vida política y social francesa.
 
-As a boy, Napoleon was sent to mainland France for his education. He studied at military schools and trained as an artillery officer. He graduated from the École Militaire in Paris in 1785 and joined the French army.
+De niño, Napoleón fue enviado a la Francia continental para estudiar. Asistió a escuelas militares y se formó como oficial de artillería. Se graduó de la École Militaire de París en 1785 y se incorporó al ejército francés.
 
-His Corsican background, military education, ambition, and ability to work within the changing political climate of revolutionary France all shaped his early career.
+Su origen corso, su formación militar, su ambición y su capacidad para desenvolverse en el cambiante clima político de la Francia revolucionaria marcaron sus primeros años de carrera.
 
-## 2. The French Revolution and Napoleon's Rise
+## 2. La Revolución francesa y el ascenso de Napoleón
 
-The **French Revolution began in 1789**, overturning the monarchy and transforming French society. The revolution created opportunities for talented officers, but it also brought political instability and war with several European powers.
+La **Revolución francesa comenzó en 1789**, derrocó la monarquía y transformó la sociedad francesa. La revolución abrió oportunidades a oficiales talentosos, pero también trajo inestabilidad política y guerras con varias potencias europeas.
 
-Napoleon first attracted national attention in **1793**, when French forces recaptured the port of Toulon from royalist forces and their foreign allies. His role in the artillery operation helped earn him promotion to brigadier general at the age of 24.
+Napoleón empezó a destacar en todo el país en **1793**, cuando las fuerzas francesas recuperaron el puerto de Tolón de manos de las fuerzas realistas y sus aliados extranjeros. Su participación en la operación de artillería contribuyó a que lo ascendieran a general de brigada a los 24 años.
 
-In **1795**, he helped the government suppress a royalist uprising in Paris. The Directory, the republican government established in 1795, increasingly relied on the army to defend its authority.
+En **1795**, ayudó al gobierno a sofocar una insurrección realista en París. El Directorio, el gobierno republicano establecido en 1795, dependía cada vez más del ejército para defender su autoridad.
 
-### The Italian Campaign, 1796–1797
+### La campaña de Italia, 1796–1797
 
-In 1796, Napoleon received command of the French Army of Italy. His campaign against Austrian and allied forces brought a series of victories, including at Lodi, Arcole, and Rivoli. The campaign forced Austria to negotiate and made Napoleon a celebrated national figure.
+En 1796, Napoleón recibió el mando del Ejército francés de Italia. Su campaña contra las fuerzas austríacas y sus aliadas produjo una serie de victorias, entre ellas las de Lodi, Arcole y Rivoli. La campaña obligó a Austria a negociar y convirtió a Napoleón en una figura célebre en Francia.
 
-The victories were not simply the result of battlefield tactics: Napoleon also used speed, concentration of forces, political pressure, and the extraction of resources from occupied territories. His growing fame gave him influence beyond the military.
+Las victorias no se debieron únicamente a las tácticas en el campo de batalla: Napoleón también recurrió a la rapidez, la concentración de fuerzas, la presión política y la extracción de recursos de los territorios ocupados. Su creciente fama le dio influencia más allá del ámbito militar.
 
-### The Egyptian Campaign, 1798–1799
+### La campaña de Egipto, 1798–1799
 
-In 1798, Napoleon led an expedition to Egypt, intending to weaken Britain's position in the eastern Mediterranean and threaten its routes to India. The French won the Battle of the Pyramids, but the British navy destroyed much of the French fleet at the **Battle of the Nile**. Napoleon's army became isolated.
+En 1798, Napoleón dirigió una expedición a Egipto con el propósito de debilitar la posición británica en el Mediterráneo oriental y amenazar sus rutas hacia la India. Los franceses vencieron en la batalla de las Pirámides, pero la armada británica destruyó gran parte de la flota francesa en la **batalla del Nilo**. El ejército de Napoleón quedó aislado.
 
-The expedition included scholars and scientists who studied Egypt's history and monuments. Their work helped stimulate European interest in ancient Egypt, although the invasion itself was part of a military and imperial project.
+La expedición incluyó a estudiosos y científicos que investigaron la historia y los monumentos de Egipto. Su trabajo contribuyó a despertar el interés europeo por el antiguo Egipto, aunque la invasión formó parte de un proyecto militar e imperial.
 
-Napoleon left Egypt for France in 1799, leaving his army behind.
+Napoleón regresó a Francia desde Egipto en 1799 y dejó allí a su ejército.
 
-## 3. From General to Ruler of France
+## 3. De general a gobernante de Francia
 
-France's Directory faced military setbacks, financial difficulties, and political opposition. Napoleon joined a group of political figures who wanted to replace it.
+El Directorio francés afrontaba reveses militares, dificultades financieras y oposición política. Napoleón se unió a un grupo de figuras políticas que quería sustituirlo.
 
-On **9 November 1799** (18 Brumaire in the revolutionary calendar), Napoleon helped overthrow the Directory in a coup. A new constitution established the Consulate, with Napoleon as **First Consul**. Although the government retained republican forms, real power became increasingly concentrated in his hands.
+El **9 de noviembre de 1799** (18 de brumario, según el calendario revolucionario), Napoleón contribuyó a derrocar al Directorio mediante un golpe de Estado. Una nueva constitución estableció el Consulado, con Napoleón como **primer cónsul**. Aunque el gobierno conservó formas republicanas, el poder efectivo se concentró cada vez más en sus manos.
 
-In 1802, a referendum made him First Consul for life. In **1804**, he crowned himself **Emperor of the French** at Notre-Dame Cathedral in Paris. The coronation formalised a new hereditary monarchy, even though Napoleon presented his authority as rooted in the nation and the achievements of the Revolution.
+En 1802, un referéndum lo nombró primer cónsul vitalicio. En **1804**, se coronó **emperador de los franceses** en la catedral de Notre-Dame de París. La coronación formalizó una nueva monarquía hereditaria, aunque Napoleón presentaba su autoridad como basada en la nación y en los logros de la Revolución.
 
-## 4. The Napoleonic Empire
+## 4. El Imperio napoleónico
 
-At the height of his power, Napoleon controlled France and much of continental Europe, either directly or through dependent states and allied rulers. Members of his family were placed on several European thrones. His influence reached across much of western and central Europe, though Britain remained outside his control and continued to oppose him.
+En la cima de su poder, Napoleón controlaba Francia y gran parte de la Europa continental, directamente o por medio de estados dependientes y gobernantes aliados. Varios miembros de su familia ocuparon tronos europeos. Su influencia se extendía por buena parte de Europa occidental y central, aunque Gran Bretaña permaneció fuera de su control y siguió oponiéndosele.
 
-Napoleon sought to build a French-dominated European order. He reorganised territories, dissolved old political structures, and introduced French-style institutions in many places. These changes weakened some traditional privileges, but they also served French strategic and economic interests.
+Napoleón intentó crear un orden europeo dominado por Francia. Reorganizó territorios, disolvió antiguas estructuras políticas e introdujo instituciones de estilo francés en muchos lugares. Estos cambios debilitaron algunos privilegios tradicionales, pero también respondieron a los intereses estratégicos y económicos de Francia.
 
-In **1806**, Napoleon brought an end to the centuries-old Holy Roman Empire by forcing its dissolution. In the same period, he tried to damage Britain's economy through the **Continental System**, which aimed to prevent European states from trading with Britain. Enforcement was difficult and often harmed the economies of countries under French influence.
+En **1806**, Napoleón puso fin al milenario Sacro Imperio Romano Germánico al forzar su disolución. En ese mismo período, intentó perjudicar la economía británica mediante el **Sistema Continental**, que buscaba impedir que los estados europeos comerciaran con Gran Bretaña. Aplicarlo fue difícil y a menudo perjudicó las economías de los países bajo influencia francesa.
 
-## 5. Reforms and the Napoleonic Code
+## 5. Reformas y Código napoleónico
 
-Napoleon's impact was not limited to military conquest. His government built administrative, educational, financial, and legal institutions that shaped modern France.
+El impacto de Napoleón no se limitó a las conquistas militares. Su gobierno creó instituciones administrativas, educativas, financieras y jurídicas que contribuyeron a dar forma a la Francia moderna.
 
-### The Napoleonic Code
+### El Código napoleónico
 
-The **Civil Code of 1804**, commonly known as the Napoleonic Code, established a unified body of civil law in France. It protected property rights, strengthened the authority of the state, and affirmed legal equality for male citizens in several important areas. It replaced many regional legal customs and influenced legal systems in Europe and beyond.
+El **Código Civil de 1804**, conocido comúnmente como Código napoleónico, estableció un cuerpo unificado de derecho civil en Francia. Protegió los derechos de propiedad, reforzó la autoridad del Estado y confirmó la igualdad jurídica de los ciudadanos varones en varios ámbitos importantes. Sustituyó muchas costumbres jurídicas regionales e influyó en sistemas legales de Europa y otras partes del mundo.
 
-The Code was not fully egalitarian by modern standards. It placed wives under the legal authority of husbands and restricted women's rights within the family. Its influence was therefore significant but mixed.
+Según los estándares actuales, el Código no era plenamente igualitario. Sometía a las esposas a la autoridad legal de sus maridos y restringía los derechos de las mujeres dentro de la familia. Por tanto, su influencia fue importante, pero tuvo aspectos contradictorios.
 
-### Other major reforms
+### Otras reformas importantes
 
-- **Central administration:** Napoleon strengthened the central state and established the prefect system, through which government-appointed officials administered departments.
-- **Education:** The government developed state secondary schools known as lycées to train administrators and military officers.
-- **Finance:** The Bank of France was established in 1800, and financial administration was made more systematic.
-- **Religion:** The Concordat of 1801 reconciled the French state with the Catholic Church while preserving substantial state control over religious affairs.
-- **Honours and public service:** The Legion of Honour was created in 1802 to recognise military and civilian service.
+- **Administración central:** Napoleón fortaleció el Estado central y estableció el sistema de prefectos, mediante el cual funcionarios nombrados por el gobierno administraban los departamentos.
+- **Educación:** El gobierno desarrolló centros estatales de enseñanza secundaria llamados *lycées* para formar a funcionarios y oficiales militares.
+- **Finanzas:** El Banco de Francia se fundó en 1800 y la administración financiera se volvió más sistemática.
+- **Religión:** El Concordato de 1801 reconcilió al Estado francés con la Iglesia católica, pero conservó un control estatal considerable sobre los asuntos religiosos.
+- **Honores y servicio público:** La Legión de Honor se creó en 1802 para reconocer el servicio militar y civil.
 
-These institutions helped stabilise France after the Revolution. At the same time, Napoleon restricted press freedom, censored political debate, used an extensive police system, and concentrated power in the executive.
+Estas instituciones ayudaron a estabilizar Francia después de la Revolución. Al mismo tiempo, Napoleón restringió la libertad de prensa, censuró el debate político, recurrió a un amplio sistema policial y concentró el poder en el ejecutivo.
 
-### Slavery and colonial policy
+### Esclavitud y política colonial
 
-Napoleon's record also includes a major reversal of revolutionary principles. In 1794, revolutionary France had abolished slavery in its colonies. In **1802**, Napoleon's government restored slavery in colonies where French authority could enforce the decision, and it maintained or expanded coercive colonial policies. The attempt to re-establish control in Saint-Domingue (present-day Haiti) failed after a fierce revolution, and Haiti declared independence in 1804.
+El legado de Napoleón también incluye un importante retroceso respecto de los principios revolucionarios. En 1794, la Francia revolucionaria había abolido la esclavitud en sus colonias. En **1802**, el gobierno de Napoleón la restableció en las colonias donde podía imponer la medida y mantuvo o amplió las políticas coloniales coercitivas. El intento de recuperar el control de Saint-Domingue (actual Haití) fracasó tras una intensa revolución, y Haití declaró su independencia en 1804.
 
-## 6. The Wars of Napoleon
+## 6. Las guerras napoleónicas
 
-The Napoleonic Wars were a series of conflicts between France and shifting coalitions of European powers. They transformed borders and governments, but caused widespread destruction and loss of life.
+Las guerras napoleónicas fueron una serie de conflictos entre Francia y coaliciones cambiantes de potencias europeas. Transformaron fronteras y gobiernos, pero causaron una destrucción generalizada y numerosas muertes.
 
 ### Austerlitz, 1805
 
-At the **Battle of Austerlitz** on 2 December 1805, Napoleon defeated the Austrian and Russian armies. Often called his greatest battlefield victory, it forced Austria to accept a settlement and helped bring about the end of the Holy Roman Empire the following year.
+En la **batalla de Austerlitz**, el 2 de diciembre de 1805, Napoleón derrotó a los ejércitos austríaco y ruso. Considerada a menudo su mayor victoria en el campo de batalla, obligó a Austria a aceptar un acuerdo y contribuyó a la disolución del Sacro Imperio Romano Germánico al año siguiente.
 
-### Jena and Auerstedt, 1806
+### Jena y Auerstedt, 1806
 
-In October 1806, French forces defeated Prussia at the battles of Jena and Auerstedt. Napoleon occupied Berlin and expanded the French-dominated system in central Europe. Prussia later undertook major reforms as it recovered from defeat.
+En octubre de 1806, las fuerzas francesas derrotaron a Prusia en las batallas de Jena y Auerstedt. Napoleón ocupó Berlín y amplió el sistema dominado por Francia en Europa central. Más adelante, Prusia emprendió importantes reformas para recuperarse de la derrota.
 
-### The Peninsular War, 1808–1814
+### La guerra de la Independencia española, 1808–1814
 
-Napoleon intervened in Spain and Portugal in 1808, seeking to secure the Iberian Peninsula and enforce the Continental System. The intervention triggered widespread resistance in Spain and a prolonged war involving Spanish and Portuguese forces, British troops, and French armies.
+En 1808, Napoleón intervino en España y Portugal para asegurar la península ibérica y hacer cumplir el Sistema Continental. La intervención provocó una resistencia generalizada en España y una guerra prolongada en la que participaron fuerzas españolas y portuguesas, tropas británicas y ejércitos franceses.
 
-The conflict drained French resources. Guerrilla warfare, local resistance, and British military operations under the Duke of Wellington made the peninsula a persistent problem for Napoleon.
+El conflicto agotó los recursos franceses. La guerra de guerrillas, la resistencia local y las operaciones militares británicas dirigidas por el duque de Wellington convirtieron la península en un problema persistente para Napoleón.
 
-### The Invasion of Russia, 1812
+### La invasión de Rusia, 1812
 
-In 1812, Napoleon invaded Russia with a vast multinational army. Russian forces withdrew and avoided a decisive early defeat, while using distance and the destruction of supplies to weaken the invaders. Napoleon entered Moscow, but the city did not produce the political settlement he expected.
+En 1812, Napoleón invadió Rusia con un enorme ejército multinacional. Las fuerzas rusas se retiraron y evitaron una derrota decisiva al principio, mientras aprovechaban las distancias y destruían suministros para debilitar a los invasores. Napoleón entró en Moscú, pero la ciudad no produjo el acuerdo político que esperaba.
 
-The French-led army then retreated in catastrophic conditions. Hunger, disease, cold, attacks, and the breakdown of supply lines destroyed much of the force. The failure of the campaign severely weakened Napoleon's military position.
+El ejército dirigido por los franceses emprendió entonces una retirada en condiciones catastróficas. El hambre, las enfermedades, el frío, los ataques y el colapso de las líneas de suministro destruyeron gran parte de las fuerzas. El fracaso de la campaña debilitó gravemente la posición militar de Napoleón.
 
 ### Leipzig, 1813
 
-After the Russian disaster, a new coalition formed against France. At the **Battle of Leipzig** in October 1813, also known as the Battle of the Nations, coalition forces defeated Napoleon. French troops withdrew west, and the allies invaded France in early 1814.
+Tras el desastre en Rusia, se formó una nueva coalición contra Francia. En la **batalla de Leipzig**, en octubre de 1813, también llamada batalla de las Naciones, las fuerzas de la coalición derrotaron a Napoleón. Las tropas francesas se retiraron hacia el oeste y los aliados invadieron Francia a principios de 1814.
 
-## 7. The Fall of the Empire
+## 7. La caída del Imperio
 
-Coalition armies entered Paris in March 1814. Napoleon abdicated on **6 April 1814**. The Bourbon monarchy was restored under Louis XVIII, and Napoleon was sent into exile on the Mediterranean island of **Elba**. He retained the title of emperor of Elba and was given a small territory to govern.
+Los ejércitos de la coalición entraron en París en marzo de 1814. Napoleón abdicó el **6 de abril de 1814**. La monarquía borbónica se restauró bajo Luis XVIII y Napoleón fue exiliado a la isla mediterránea de **Elba**. Conservó el título de emperador de Elba y recibió un pequeño territorio para gobernar.
 
-The defeat did not end Napoleon's political ambitions. In France, the restored monarchy faced opposition, and Napoleon continued to attract support among soldiers and former supporters of the Empire.
+La derrota no puso fin a las ambiciones políticas de Napoleón. En Francia, la monarquía restaurada afrontaba oposición y Napoleón seguía contando con el apoyo de soldados y antiguos partidarios del Imperio.
 
-## 8. The Hundred Days and Waterloo
+## 8. Los Cien Días y Waterloo
 
-In February 1815, Napoleon escaped from Elba and returned to France. Soldiers sent to stop him joined his cause, and Louis XVIII fled. Napoleon regained power in what became known as the **Hundred Days**.
+En febrero de 1815, Napoleón escapó de Elba y regresó a Francia. Los soldados enviados a detenerlo se unieron a su causa y Luis XVIII huyó. Napoleón recuperó el poder en el período conocido como los **Cien Días**.
 
-European powers quickly mobilised against him. On **18 June 1815**, Napoleon's forces were defeated at the **Battle of Waterloo** in present-day Belgium by an allied army led by the Duke of Wellington and a Prussian army commanded by Gebhard Leberecht von Blücher.
+Las potencias europeas se movilizaron rápidamente contra él. El **18 de junio de 1815**, las fuerzas de Napoleón fueron derrotadas en la **batalla de Waterloo**, en la actual Bélgica, por un ejército aliado dirigido por el duque de Wellington y un ejército prusiano al mando de Gebhard Leberecht von Blücher.
 
-Napoleon abdicated for a second time on **22 June 1815**. The Bourbon monarchy was restored, and the victorious powers decided that he would be exiled far from Europe.
+Napoleón abdicó por segunda vez el **22 de junio de 1815**. Se restauró la monarquía borbónica y las potencias vencedoras decidieron exiliarlo lejos de Europa.
 
-## 9. Exile and Death
+## 9. Exilio y muerte
 
-The British sent Napoleon to **Saint Helena**, a remote island in the South Atlantic. He arrived in October 1815 and spent the rest of his life there under British supervision.
+Los británicos enviaron a Napoleón a **Santa Elena**, una isla remota del Atlántico sur. Llegó en octubre de 1815 y pasó allí el resto de su vida bajo supervisión británica.
 
-Napoleon died on **5 May 1821**, aged 51. The commonly accepted cause of death is stomach cancer, although debate about the precise medical circumstances has continued. His remains were returned to France in 1840 and placed in a monumental tomb at Les Invalides in Paris.
+Napoleón murió el **5 de mayo de 1821**, a los 51 años. La causa de muerte más aceptada es el cáncer de estómago, aunque se sigue debatiendo el diagnóstico médico preciso. Sus restos fueron trasladados a Francia en 1840 y depositados en una tumba monumental en Les Invalides, en París.
 
-## 10. Legacy and Historical Debate
+## 10. Legado y debate histórico
 
-Napoleon remains one of the most influential and controversial figures in European history. His legacy can be understood in several ways.
+Napoleón sigue siendo una de las figuras más influyentes y controvertidas de la historia europea. Su legado puede entenderse desde varias perspectivas.
 
-**A state-builder:** His legal and administrative reforms helped shape the modern French state. The Napoleonic Code influenced civil-law systems in many countries.
+**Constructor del Estado:** Sus reformas jurídicas y administrativas contribuyeron a dar forma al Estado francés moderno. El Código napoleónico influyó en los sistemas de derecho civil de muchos países.
 
-**A military commander:** His campaigns transformed the practice and scale of European warfare. His operational speed and concentration of forces became important subjects of military study.
+**Comandante militar:** Sus campañas transformaron la práctica y la escala de la guerra en Europa. Su rapidez operativa y la concentración de fuerzas se convirtieron en temas importantes para el estudio militar.
 
-**An authoritarian ruler:** Napoleon preserved some principles of the Revolution but curtailed political freedom, controlled the press, and concentrated power in his own hands. His empire relied on conquest and coercion.
+**Gobernante autoritario:** Napoleón preservó algunos principios de la Revolución, pero restringió las libertades políticas, controló la prensa y concentró el poder en sus propias manos. Su imperio se basó en la conquista y la coerción.
 
-**A force for both reform and domination:** French rule spread legal and administrative changes that weakened certain feudal structures, but it also imposed foreign control, exploited occupied territories, and provoked nationalist resistance.
+**Agente de reforma y dominación:** El dominio francés difundió cambios jurídicos y administrativos que debilitaron ciertas estructuras feudales, pero también impuso el control extranjero, explotó territorios ocupados y provocó resistencia nacionalista.
 
-**A controversial colonial leader:** The restoration of slavery in 1802 and the attempt to reassert French rule in Saint-Domingue remain central to assessments of his government.
+**Dirigente colonial controvertido:** El restablecimiento de la esclavitud en 1802 y el intento de recuperar el dominio francés sobre Saint-Domingue siguen siendo aspectos centrales al evaluar su gobierno.
 
-Napoleon's historical importance lies in this combination of transformation and destruction. He helped create institutions that endured, but his ambitions also contributed to years of conflict across Europe.
+La importancia histórica de Napoleón reside en esta combinación de transformación y destrucción. Contribuyó a crear instituciones que perduraron, pero sus ambiciones también provocaron años de conflicto en toda Europa.
 
-## Timeline
+## Cronología
 
-| Year | Event |
+| Año | Acontecimiento |
 |---|---|
-| 1769 | Born in Ajaccio, Corsica, on 15 August. |
-| 1785 | Graduates from the École Militaire and serves as an artillery officer. |
-| 1789 | French Revolution begins. |
-| 1793 | Gains prominence during the French recapture of Toulon. |
-| 1796–1797 | Leads the successful French campaign in Italy. |
-| 1798–1799 | Leads the French expedition to Egypt. |
-| 9 November 1799 | Coup of 18 Brumaire; becomes First Consul. |
-| 1802 | Becomes First Consul for life; slavery is restored in French colonies where the government can enforce it. |
-| 1804 | Napoleonic Code is enacted; Napoleon becomes Emperor. |
-| 1805 | Wins at Austerlitz; loses the naval Battle of Trafalgar to Britain. |
-| 1806 | Defeats Prussia; the Holy Roman Empire is dissolved. |
-| 1808–1814 | Peninsular War drains French resources. |
-| 1812 | Invasion of Russia ends in disaster. |
-| 1813 | Defeated at Leipzig. |
-| 6 April 1814 | Abdicates and is exiled to Elba. |
-| March 1815 | Escapes Elba and returns to power. |
-| 18 June 1815 | Defeated at Waterloo. |
-| 22 June 1815 | Abdicates for a second time. |
-| 1821 | Dies on Saint Helena on 5 May. |
-| 1840 | His remains are returned to France. |
+| 1769 | Nace en Ajaccio, Córcega, el 15 de agosto. |
+| 1785 | Se gradúa de la École Militaire y sirve como oficial de artillería. |
+| 1789 | Comienza la Revolución francesa. |
+| 1793 | Se destaca durante la recuperación francesa de Tolón. |
+| 1796–1797 | Dirige la exitosa campaña francesa en Italia. |
+| 1798–1799 | Dirige la expedición francesa a Egipto. |
+| 9 de noviembre de 1799 | Golpe del 18 de brumario; se convierte en primer cónsul. |
+| 1802 | Se convierte en primer cónsul vitalicio; se restablece la esclavitud en las colonias francesas donde el gobierno puede imponerla. |
+| 1804 | Se promulga el Código napoleónico; Napoleón se convierte en emperador. |
+| 1805 | Vence en Austerlitz; pierde ante Gran Bretaña la batalla naval de Trafalgar. |
+| 1806 | Derrota a Prusia; se disuelve el Sacro Imperio Romano Germánico. |
+| 1808–1814 | La guerra de la Independencia española agota los recursos franceses. |
+| 1812 | La invasión de Rusia termina en desastre. |
+| 1813 | Es derrotado en Leipzig. |
+| 6 de abril de 1814 | Abdica y es exiliado a Elba. |
+| Marzo de 1815 | Escapa de Elba y regresa al poder. |
+| 18 de junio de 1815 | Es derrotado en Waterloo. |
+| 22 de junio de 1815 | Abdica por segunda vez. |
+| 1821 | Muere en Santa Elena el 5 de mayo. |
+| 1840 | Sus restos son trasladados a Francia. |
 
-## Further Reading
+## Lecturas adicionales
 
-The following works and institutions provide useful starting points for further study:
+Las siguientes obras e instituciones ofrecen buenos puntos de partida para profundizar en el tema:
 
-- [Napoleon.org – The History of the First Empire](https://www.napoleon.org/en/)
-- [Encyclopaedia Britannica – Napoleon I](https://www.britannica.com/biography/Napoleon-I)
+- [Napoleon.org – Historia del Primer Imperio](https://www.napoleon.org/en/)
+- [Encyclopaedia Britannica – Napoleón I](https://www.britannica.com/biography/Napoleon-I)
 - Andrew Roberts, *Napoleon: A Life* (2014).
 - Philip Dwyer, *Napoleon: The Path to Power, 1769–1799* (2007).
 - Philip Dwyer, *Napoleon: The Betrayal of France, 1814–1821* (2018).
 
+## Políticas del proyecto
+
+- [Cómo contribuir](./CONTRIBUTING.md)
+- [Política de seguridad](./SECURITY.md)
+- [Código de conducta](./CODE_OF_CONDUCT.md)
+- [Ayuda](./SUPPORT.md)
+- [Licencia](./LICENSE)
+
 ---
 
-*This README is an introductory overview, not an exhaustive account of the Napoleonic era. Dates and events are presented using the Gregorian calendar unless the revolutionary calendar is specifically mentioned.*
+*Este README es una introducción, no un relato exhaustivo de la era napoleónica. Las fechas y los acontecimientos siguen el calendario gregoriano, salvo cuando se menciona expresamente el calendario revolucionario.*
