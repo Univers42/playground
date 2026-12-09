@@ -11,6 +11,7 @@ export function renderArticle() {
     externalLinks: true,
     headingAnchors: true,
     footnotes: "section",
+    codeFrames: true,
     transform: [uniqueHeadingIds(), tableOfContents()],
   });
 }

@@ -1,33 +1,116 @@
-/* Page chrome around the article. The article itself is styled by the engine's stylesheet. */
+/*
+ * Page chrome and the article's own blocks. The engine's stylesheet styles the
+ * markdown; this sheet gives the site's ::: containers (stats, chapters,
+ * pullquote, campaigns, ledger, timeline) their look. Every colour is a
+ * --md-* variable, so all three themes follow.
+ */
 
 :root {
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
   /* The engine writes inline code with these two. */
   --inline-code-background: var(--md-color-code-bg);
   --inline-code-color: var(--md-color-code-text);
+  --accent: var(--md-color-link);
+  --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
+  --hairline: color-mix(in srgb, var(--accent) 30%, var(--md-color-border));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
 }
 
 body {
   min-width: 320px;
   margin: 0;
-  background: var(--md-color-bg);
+  background:
+    radial-gradient(60rem 40rem at 85% -10%, var(--accent-soft), transparent 70%),
+    radial-gradient(40rem 30rem at -10% 30%, color-mix(in srgb, var(--md-color-info) 8%, transparent), transparent 70%),
+    var(--md-color-bg);
+  background-attachment: fixed;
   color: var(--md-color-text);
   font-family: var(--md-font-body);
 }
 
-.color-controls {
+::selection {
+  background: var(--md-color-mark-bg);
+  color: var(--md-color-mark-text);
+}
+
+/* ---- Header: brand, scheme picker, reading progress ---------------------------------- */
+
+.site-header {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  border-bottom: 1px solid var(--hairline);
+  background: color-mix(in srgb, var(--md-color-bg) 78%, transparent);
+  backdrop-filter: blur(14px) saturate(1.4);
+}
+
+.site-header-inner {
   display: flex;
   box-sizing: border-box;
   max-width: var(--md-content-width);
-  min-height: 64px;
+  min-height: 60px;
   margin-inline: auto;
   padding-inline: var(--md-space-4);
   align-items: center;
-  justify-content: flex-end;
-  border-bottom: 1px solid var(--md-color-border);
+  justify-content: space-between;
+  gap: var(--md-space-3);
 }
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--md-color-text);
+  font-family: var(--md-font-heading);
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  width: 2.1rem;
+  height: 2.1rem;
+  place-items: center;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  color: var(--accent);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.brand small {
+  color: var(--md-color-muted);
+  font-family: var(--md-font-body);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+}
+
+.reading-progress {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: linear-gradient(90deg, var(--accent), var(--md-color-warning));
+}
+
+@supports (animation-timeline: scroll()) {
+  .reading-progress {
+    animation: grow linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@keyframes grow { to { transform: scaleX(1); } }
 
 .scheme-picker {
   display: flex;
@@ -41,7 +124,7 @@ body {
   min-height: 36px;
   padding: 0 30px 0 10px;
   border: 1px solid var(--md-color-border);
-  border-radius: var(--md-radius-small);
+  border-radius: 999px;
   background: var(--md-color-surface);
   color: var(--md-color-text);
   font: inherit;
@@ -52,23 +135,495 @@ body {
   outline-offset: 3px;
 }
 
-#article {
-  margin-block: var(--md-space-4) var(--md-space-5);
+@media (max-width: 34rem) {
+  .brand small, .scheme-picker span { display: none; }
 }
 
-/* The year column of the timelines stays on one line. */
-.markdown-body td:first-child {
+#article { margin-block: 0 var(--md-space-5); }
+
+/* ---- Article typography ---------------------------------------------------------------- */
+
+.markdown-body { background: transparent; }
+
+.markdown-body > p,
+.markdown-body .md-container-column > p {
+  max-width: 68ch;
+}
+
+.markdown-body strong { color: color-mix(in srgb, var(--md-color-text) 88%, var(--accent)); }
+
+/* Chapters: a roman numeral above every section title. */
+.markdown-body { counter-reset: chapter; }
+
+.markdown-body > h2 {
+  position: relative;
+  margin-top: calc(var(--md-space-5) * 2);
+  padding: 0 0 var(--md-space-2);
+  border-bottom: 1px solid var(--hairline);
+  counter-increment: chapter;
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.markdown-body > h2::before {
+  display: block;
+  margin-bottom: var(--md-space-2);
+  content: "Capítulo " counter(chapter, upper-roman);
+  color: var(--accent);
+  font-family: var(--md-font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.markdown-body > h3 {
+  font-size: 1.55rem;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.markdown-body .md-heading-anchor { color: var(--md-color-muted); }
+
+/* The site's own containers draw their own frame, not the engine's boxed default. */
+.markdown-body :is(.md-container-pullquote, .md-container-timeline, .md-container-campaigns, .md-container-ledger, .md-container-stats, .md-container-chapters) {
+  box-shadow: none;
+}
+
+.markdown-body :is(.md-container-pullquote, .md-container-timeline, .md-container-campaigns, .md-container-ledger) {
+  background: transparent;
+}
+
+/* ---- Hero ------------------------------------------------------------------------------- */
+
+.markdown-body .md-container-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  min-height: min(82vh, 52rem);
+  padding-block: var(--md-space-5);
+  text-align: left;
+}
+
+.markdown-body .md-container-hero > * + * { margin-top: 0; }
+
+.markdown-body .md-container-hero > .md-container-column:first-child > p:first-child em {
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.markdown-body .md-container-hero h1 {
+  padding: 0;
+  font-size: clamp(3rem, 8.5vw, 6.2rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+}
+
+.markdown-body .md-container-hero h1 .md-heading-anchor { display: none; }
+
+.markdown-body .md-container-hero p:has(> strong:first-child) {
+  color: var(--md-color-muted);
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+.markdown-body .md-container-hero p:has(> a:only-child) a {
+  display: inline-block;
+  padding: 0.75rem 1.4rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background var(--md-duration), color var(--md-duration);
+}
+
+.markdown-body .md-container-hero p:has(> a:only-child) a:hover {
+  background: var(--accent);
+  color: var(--md-color-bg);
+}
+
+.markdown-body .md-container-hero img {
+  display: block;
+  width: 100%;
+  max-height: 70vh;
+  object-fit: cover;
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  box-shadow:
+    0 0 0 8px var(--md-color-surface),
+    0 0 0 9px var(--hairline),
+    var(--md-shadow);
+}
+
+.markdown-body .md-container-hero .md-container-column:last-child > p:last-child {
+  margin-top: var(--md-space-4);
+  color: var(--md-color-muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+@media (max-width: 48rem) {
+  .markdown-body .md-container-hero { grid-template-columns: 1fr; min-height: 0; }
+  .markdown-body .md-container-hero img { max-height: 55vh; }
+}
+
+/* ---- Stats band ------------------------------------------------------------------------- */
+
+.markdown-body .md-container-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: var(--md-radius);
+  background: var(--hairline);
+  gap: 1px;
+}
+
+.markdown-body .md-container-stats > * + * { margin-top: 0; }
+
+.markdown-body .md-container-stat {
+  padding: var(--md-space-4);
+  border: 0;
+  border-radius: 0;
+  background: var(--md-color-surface);
+  color: var(--md-color-muted);
+  font-size: var(--md-font-size-small);
+  line-height: 1.45;
+}
+
+.markdown-body .md-container-stat strong {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: var(--accent);
+  font-family: var(--md-font-heading);
+  font-size: 2.8rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+/* ---- Chapters (table of contents) ------------------------------------------------------ */
+
+.markdown-body .md-container-chapters {
+  padding: var(--md-space-4) var(--md-space-5);
+  border: 1px solid var(--hairline);
+  border-radius: var(--md-radius);
+  background: color-mix(in srgb, var(--md-color-surface) 70%, transparent);
+}
+
+.markdown-body .md-container-chapters > p {
+  color: var(--accent);
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.markdown-body .md-container-chapters strong { color: inherit; }
+
+.markdown-body .md-container-toc {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.markdown-body .md-container-toc > ul {
+  columns: 2 16rem;
+  column-gap: var(--md-space-5);
+  counter-reset: toc;
+}
+
+.markdown-body .md-container-toc > ul > li {
+  break-inside: avoid;
+  padding-block: 0.35rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--md-color-border) 50%, transparent);
+  counter-increment: toc;
+}
+
+.markdown-body .md-container-toc > ul > li > p::before {
+  display: inline-block;
+  width: 2.6rem;
+  content: counter(toc, upper-roman);
+  color: var(--accent);
+  font-family: var(--md-font-heading);
+}
+
+.markdown-body .md-container-toc a {
+  color: var(--md-color-text);
+  font-family: var(--md-font-heading);
+  font-size: 1.12rem;
+}
+
+.markdown-body .md-container-toc ul ul { padding-left: 2.6rem; }
+.markdown-body .md-container-toc ul ul a { color: var(--md-color-muted); font-size: 0.95rem; font-style: italic; }
+
+/* ---- Pull quote ------------------------------------------------------------------------ */
+
+.markdown-body .md-container-pullquote {
+  margin-block: var(--md-space-5);
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.markdown-body .md-container-pullquote blockquote {
+  position: relative;
+  max-width: 46rem;
+  margin-inline: auto;
+  padding: var(--md-space-3) 0 0;
+  border: 0;
+  color: var(--md-color-text);
+  font-family: var(--md-font-heading);
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  font-style: italic;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.markdown-body .md-container-pullquote blockquote::before {
+  display: block;
+  content: "\201C";
+  color: var(--accent);
+  font-size: 4.5rem;
+  line-height: 0.6;
+}
+
+/* ---- Campaign cards ------------------------------------------------------------------- */
+
+.markdown-body .md-container-campaigns {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: var(--md-space-3);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  counter-reset: campaign;
+}
+
+.markdown-body :is(.md-container-campaigns, .md-container-grid) > * + * { margin-top: 0; }
+
+.markdown-body :is(.md-container-campaigns, .md-container-grid) > .md-container-card {
+  position: relative;
+  padding: var(--md-space-4);
+  border: 1px solid var(--md-color-border);
+  border-radius: var(--md-radius);
+  background: var(--md-color-surface);
+  color: var(--md-color-muted);
+  font-size: 0.95rem;
+  transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.markdown-body :is(.md-container-campaigns, .md-container-grid) > .md-container-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: var(--md-shadow);
+}
+
+.markdown-body .md-container-campaigns > .md-container-card {
+  padding-top: calc(var(--md-space-4) + 1.6rem);
+  counter-increment: campaign;
+}
+
+.markdown-body .md-container-campaigns > .md-container-card::after {
+  position: absolute;
+  top: var(--md-space-3);
+  right: var(--md-space-4);
+  content: counter(campaign, decimal-leading-zero);
+  color: color-mix(in srgb, var(--accent) 45%, transparent);
+  font-family: var(--md-font-heading);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.markdown-body .md-container-card[data-params]::before {
+  color: var(--md-color-text);
+  font-size: 1.2rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .markdown-body .md-container-card { transition: none; }
+  .markdown-body .md-container-card:hover { transform: none; }
+}
+
+/* ---- Code frame: the Code civil as a document ------------------------------------------ */
+
+.markdown-body .md-code { box-shadow: var(--md-shadow); }
+
+.markdown-body .md-code-title {
+  color: var(--accent);
+  font-family: var(--md-font-heading);
+  font-size: 1rem;
+  font-style: italic;
+}
+
+.markdown-body .md-code pre {
+  background: transparent;
+  font-size: 0.85rem;
+}
+
+/* ---- Ledger: what he built, what it cost ----------------------------------------------- */
+
+.markdown-body .md-container-ledger {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--md-space-3);
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.markdown-body .md-container-ledger > * + * { margin-top: 0; }
+
+.markdown-body .md-container-ledger > .md-container-column {
+  --tone: var(--md-color-tip);
+  padding: var(--md-space-4);
+  border: 1px solid color-mix(in srgb, var(--tone) 35%, transparent);
+  border-top: 3px solid var(--tone);
+  border-radius: var(--md-radius);
+  background: color-mix(in srgb, var(--tone) 7%, var(--md-color-surface));
+}
+
+.markdown-body .md-container-ledger > .md-container-column:last-child { --tone: var(--md-color-danger); }
+
+.markdown-body .md-container-ledger > .md-container-column > p:first-child strong {
+  color: var(--tone);
+  font-family: var(--md-font-heading);
+  font-size: 1.35rem;
+  font-weight: 500;
+}
+
+.markdown-body .md-container-ledger ul { padding-left: 1.1rem; }
+.markdown-body .md-container-ledger li::marker { color: var(--tone); }
+
+/* ---- Timeline ------------------------------------------------------------------------- */
+
+.markdown-body .md-container-timeline {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.markdown-body .md-container-timeline ul {
+  position: relative;
+  padding: 0;
+  list-style: none;
+}
+
+.markdown-body .md-container-timeline ul::before {
+  position: absolute;
+  top: 0.6rem;
+  bottom: 0.6rem;
+  left: 8.25rem;
+  width: 1px;
+  content: "";
+  background: linear-gradient(var(--accent), var(--hairline) 85%, transparent);
+}
+
+.markdown-body .md-container-timeline li {
+  position: relative;
+  padding-block: 0.55rem;
+}
+
+.markdown-body .md-container-timeline li > p {
+  display: grid;
+  grid-template-columns: 7.25rem 1fr;
+  gap: 2rem;
+  max-width: none;
+}
+
+.markdown-body .md-container-timeline li::before {
+  position: absolute;
+  top: 1.05rem;
+  left: calc(8.25rem - 5px);
+  width: 9px;
+  height: 9px;
+  content: "";
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--md-color-bg);
+  transition: background var(--md-duration);
+}
+
+.markdown-body .md-container-timeline li:hover::before { background: var(--accent); }
+
+.markdown-body .md-container-timeline strong {
+  color: var(--accent);
+  font-family: var(--md-font-heading);
+  font-size: 1.15rem;
+  font-weight: 500;
+  text-align: right;
   white-space: nowrap;
 }
 
-.markdown-body .md-container-hero em:first-child {
-  color: var(--md-color-link);
-  font-size: var(--md-font-size-small);
-  font-style: normal;
-  letter-spacing: 0.14em;
+@media (max-width: 36rem) {
+  .markdown-body .md-container-timeline ul::before { left: 0.3rem; }
+  .markdown-body .md-container-timeline li { padding-left: 1.6rem; }
+  .markdown-body .md-container-timeline li::before { left: -1px; }
+  .markdown-body .md-container-timeline li > p { display: block; }
+  .markdown-body .md-container-timeline strong { display: block; text-align: left; }
 }
 
-/* The table of contents runs in two columns when there is room. */
-.markdown-body .md-container-toc > ul {
-  columns: 2 16rem;
+/* ---- Details, callouts, footnotes ------------------------------------------------------ */
+
+.markdown-body details {
+  padding: var(--md-space-3) var(--md-space-4);
+  border-color: var(--hairline);
+  background: var(--md-color-surface);
+}
+
+.markdown-body summary {
+  color: var(--accent);
+  font-family: var(--md-font-heading);
+  font-size: 1.15rem;
+}
+
+.markdown-body .md-callout { border-radius: var(--md-radius); }
+
+/* ---- Sections fade in as they scroll into view, where the browser can do it in CSS ---- */
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .markdown-body > :is(.md-container, .md-callout, details, h2) {
+      animation: rise linear both;
+      animation-range: entry 0% entry 40%;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+}
+
+/* ---- Footer ---------------------------------------------------------------------------- */
+
+.site-footer {
+  border-top: 1px solid var(--hairline);
+  color: var(--md-color-muted);
+  font-size: var(--md-font-size-small);
+}
+
+.site-footer-inner {
+  display: flex;
+  box-sizing: border-box;
+  flex-wrap: wrap;
+  max-width: var(--md-content-width);
+  margin-inline: auto;
+  padding: var(--md-space-5) var(--md-space-4);
+  justify-content: space-between;
+  gap: var(--md-space-3);
+}
+
+.site-footer a { color: var(--accent); }
+
+@media print {
+  .site-header, .site-footer { display: none; }
+  body { background: none; }
 }

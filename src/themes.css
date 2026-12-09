@@ -1,10 +1,10 @@
 /* The site's three themes: values for the --md-* variables the engine's stylesheet reads. */
 
 :root {
-  --md-font-body: Inter, "Segoe UI", system-ui, sans-serif;
-  --md-font-heading: Georgia, "Times New Roman", serif;
+  --md-font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --md-font-heading: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --md-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --md-font-size: 1rem;
+  --md-font-size: 1.0625rem;
   --md-font-size-small: 0.875rem;
   --md-font-size-code: 0.9em;
   --md-font-size-hero: clamp(2.5rem, 7vw, 4.25rem);
@@ -15,7 +15,7 @@
   --md-line-height: 1.7;
   --md-line-height-heading: 1.2;
   --md-line-height-code: 1.5;
-  --md-content-width: 64rem;
+  --md-content-width: 72rem;
   --md-column-min: 15rem;
   --md-space-1: 0.25rem;
   --md-space-2: 0.5rem;
@@ -27,7 +27,6 @@
   --md-duration: 120ms;
 }
 
-:root,
 :root[data-color-scheme="midnight"] {
   color-scheme: dark;
   --md-color-text: #e5edf7;
@@ -74,6 +73,7 @@
   --md-shadow: 0 14px 34px #2b211633;
 }
 
+:root,
 :root[data-color-scheme="imperial"] {
   color-scheme: dark;
   --md-color-text: #f1e6dc;

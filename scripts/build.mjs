@@ -1,4 +1,4 @@
-import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
+import { copyFile, cp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { createServer } from "vite";
 
@@ -20,7 +20,7 @@ try {
   ]);
   const stylesheet = sheets.join("\n");
   const html = `<!doctype html>
-<html lang="es" data-color-scheme="midnight">
+<html lang="es" data-color-scheme="imperial">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -28,26 +28,45 @@ try {
       name="description"
       content="Una introducción a la vida, el imperio y el legado de Napoleón Bonaparte."
     />
-    <meta name="theme-color" content="#0b1220" />
+    <meta name="theme-color" content="#1a1114" />
+    <meta property="og:title" content="Napoleón Bonaparte: vida, imperio y legado" />
+    <meta property="og:image" content="img/napoleon-alpes.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;600&display=swap"
+    />
+    <link rel="preload" as="image" href="img/napoleon-alpes.jpg" />
     <title>Napoleón Bonaparte: vida, imperio y legado</title>
     <style>
 ${stylesheet}
     </style>
   </head>
   <body>
-    <header class="color-controls">
+    <header class="site-header">
+      <div class="site-header-inner">
+      <a class="brand" href="#napoleon-bonaparte"><span class="brand-mark" aria-hidden="true">N</span> Napoleón <small>1769–1821</small></a>
       <label class="scheme-picker" for="color-scheme">
         <span>Esquema de color</span>
         <select id="color-scheme" name="color-scheme">
+          <option value="imperial">Imperial</option>
           <option value="midnight">Medianoche</option>
           <option value="parchment">Papiro</option>
-          <option value="imperial">Imperial</option>
         </select>
       </label>
+      </div>
+      <div class="reading-progress" aria-hidden="true"></div>
     </header>
     <main id="article">
 ${renderArticle()}
     </main>
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <span>Generado desde <code>index.omd</code> con <a href="https://github.com/Univers42/markdown-engine">MarkEngine</a>.</span>
+        <span>Imagen: Jacques-Louis David, 1801 (dominio público).</span>
+      </div>
+    </footer>
     <script type="module" src="./src/theme.js"></script>
   </body>
 </html>
@@ -56,6 +75,7 @@ ${renderArticle()}
   await mkdir(output, { recursive: true });
   await writeFile(`${output}/index.html`, html);
   await mkdir(`${output}/src`, { recursive: true });
+  await cp(`${root}/public`, output, { recursive: true });
   await Promise.all(
     [
       ...["CONTRIBUTING.md", "SECURITY.md", "CODE_OF_CONDUCT.md", "SUPPORT.md"].map(
