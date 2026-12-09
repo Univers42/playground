@@ -50,7 +50,9 @@ QUERIES = {
 
 def gh(*args: str) -> list:
     run = subprocess.run(["gh", "api", "--paginate", "--slurp", *args], capture_output=True, text=True,
-                         timeout=120, check=True)
+                         timeout=120, check=False)
+    if run.returncode:
+        raise ValueError(f"gh api {args[0]} failed: {run.stderr.strip()[-300:]}")
     return json.loads(run.stdout)
 
 
