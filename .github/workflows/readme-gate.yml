@@ -84,4 +84,12 @@ jobs:
         env:
           PYTHON: ${{ steps.python.outputs.python-path }}
         working-directory: ${{ runner.temp }}
-        run: pipx run --python "$PYTHON" "$GITHUB_WORKSPACE/scripts/readme_gate.py" --config "$GITHUB_WORKSPACE/.github/readme-gate.toml" --article articulo-base.omd napoleon.omd
+        run: |
+          gate="$GITHUB_WORKSPACE/scripts/readme_gate.py"
+          # The gate comes from the base branch: until it knows --article, there is nothing to run.
+          if ! grep -q -- '--article' "$gate"; then
+            echo "::notice::The gate of the base branch does not check the article yet."
+            exit 0
+          fi
+          pipx run --python "$PYTHON" "$gate" --config "$GITHUB_WORKSPACE/.github/readme-gate.toml" \
+            --article articulo-base.omd napoleon.omd
