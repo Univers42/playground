@@ -1,0 +1,74 @@
+/* Page chrome around the article. The article itself is styled by the engine's stylesheet. */
+
+:root {
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  /* The engine writes inline code with these two. */
+  --inline-code-background: var(--md-color-code-bg);
+  --inline-code-color: var(--md-color-code-text);
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background: var(--md-color-bg);
+  color: var(--md-color-text);
+  font-family: var(--md-font-body);
+}
+
+.color-controls {
+  display: flex;
+  box-sizing: border-box;
+  max-width: var(--md-content-width);
+  min-height: 64px;
+  margin-inline: auto;
+  padding-inline: var(--md-space-4);
+  align-items: center;
+  justify-content: flex-end;
+  border-bottom: 1px solid var(--md-color-border);
+}
+
+.scheme-picker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--md-color-muted);
+  font-size: var(--md-font-size-small);
+}
+
+.scheme-picker select {
+  min-height: 36px;
+  padding: 0 30px 0 10px;
+  border: 1px solid var(--md-color-border);
+  border-radius: var(--md-radius-small);
+  background: var(--md-color-surface);
+  color: var(--md-color-text);
+  font: inherit;
+}
+
+.scheme-picker select:focus-visible {
+  outline: 2px solid var(--md-color-focus);
+  outline-offset: 3px;
+}
+
+#article {
+  margin-block: var(--md-space-4) var(--md-space-5);
+}
+
+/* The year column of the timelines stays on one line. */
+.markdown-body td:first-child {
+  white-space: nowrap;
+}
+
+.markdown-body .md-container-hero em:first-child {
+  color: var(--md-color-link);
+  font-size: var(--md-font-size-small);
+  font-style: normal;
+  letter-spacing: 0.14em;
+}
+
+/* The table of contents runs in two columns when there is room. */
+.markdown-body .md-container-toc > ul {
+  columns: 2 16rem;
+}

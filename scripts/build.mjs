@@ -12,10 +12,13 @@ const server = await createServer({
 });
 
 try {
-  const [{ renderArticle }, stylesheet] = await Promise.all([
+  // Themes give the --md-* variables their values, the engine's stylesheet reads them.
+  const styles = ["src/themes.css", "vendor/markdown-engine/styles/markengine.css", "src/site.css"];
+  const [{ renderArticle }, ...sheets] = await Promise.all([
     server.ssrLoadModule("/src/render.js"),
-    readFile(`${root}/src/style.css`, "utf8"),
+    ...styles.map((file) => readFile(`${root}/${file}`, "utf8")),
   ]);
+  const stylesheet = sheets.join("\n");
   const html = `<!doctype html>
 <html lang="es" data-color-scheme="midnight">
   <head>
@@ -62,7 +65,7 @@ ${renderArticle()}
       copyFile(`${root}/src/theme.js`, `${output}/src/theme.js`),
     ],
   );
-  console.log("Generated dist/index.html from README.md.");
+  console.log("Generated dist/index.html from index.omd.");
 } finally {
   await server.close();
 }

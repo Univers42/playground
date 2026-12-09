@@ -1,12 +1,16 @@
-import readme from "../README.md?raw";
+import source from "../index.omd?raw";
+import { uniqueHeadingIds } from "../vendor/markdown-engine/markdown/headings.ts";
 import { parse } from "../vendor/markdown-engine/markdown/parser.ts";
 import { renderHtml } from "../vendor/markdown-engine/markdown/renderers/html.ts";
+import { tableOfContents } from "../vendor/markdown-engine/markdown/tableOfContents.ts";
 
 export function renderArticle() {
-  const blocks = parse(readme);
-  return renderHtml(blocks, {
+  return renderHtml(parse(source), {
     wrapperClass: "markdown-body",
-    mode: "reading",
+    blockState: false,
     externalLinks: true,
+    headingAnchors: true,
+    footnotes: "section",
+    transform: [uniqueHeadingIds(), tableOfContents()],
   });
 }
