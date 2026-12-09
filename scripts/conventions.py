@@ -3,7 +3,7 @@
 
 - The branch has a gitflow name and targets the right branch.
 - Every pull request but a release or a back-merge links the issue it solves ("Closes #12").
-- The title and every commit follow commitlint.config.mjs.
+- The title and every commit follow .github/commitlint.config.mjs.
 
 Usage:  conventions.py BASE HEAD     pull request data in HEAD_REF, BASE_REF, PR_TITLE, PR_BODY
         conventions.py --local       before a push: your branch and the commits it would bring (make check)
@@ -22,7 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RULES = "https://github.com/Univers42/playground/blob/develop/.github/CONTRIBUTING.md#ramas-y-mensajes-de-commit"
 COMMITLINT = [*shlex.split(os.environ.get("COMMITLINT", "npx --yes @commitlint/cli@21.3.0")),
-              "--config", str(ROOT / "commitlint.config.mjs"), "--color=false"]
+              "--config", str(ROOT / ".github/commitlint.config.mjs"), "--color=false"]
 
 TARGET = {"feature": "develop", "bugfix": "develop", "hotfix": "main", "release": "main"}
 BRANCH = re.compile(r"(?:feature|bugfix|hotfix)/[a-z0-9]+(?:[.-][a-z0-9]+)*|release/\d+\.\d+\.\d+")

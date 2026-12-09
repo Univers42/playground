@@ -1,4 +1,4 @@
-// Commit rules checked in CI. They mirror .githooks/commit-msg (from Univers42/scripts), which gives
+// Commit rules used in CI. They mirror .githooks/commit-msg (from Univers42/scripts), which gives
 // the same verdict on your machine; `python3 scripts/conventions.py --self-test` proves the two agree.
 // CI is a little stricter: the type must be lowercase and a space must follow the colon.
 const FORBIDDEN = /WIP|squash!|debug|temporary|fixup!/i;
