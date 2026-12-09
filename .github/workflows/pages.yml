@@ -4,13 +4,15 @@ on:
   push:
     branches:
       - main
+  # Pull requests only build the site, so a change that breaks it is caught before the merge.
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -36,15 +38,18 @@ jobs:
       - name: Install build tools
         run: npm install --no-save --no-package-lock vite@7.1.8
       - name: Configure GitHub Pages
+        if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
       - name: Build static site
         run: node scripts/build.mjs
       - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
   deploy:
+    if: github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
