@@ -61,9 +61,9 @@ jobs:
           key: languagetool-${{ hashFiles('scripts/readme_gate.py') }}
       - name: Prove the gate still catches known tricks
         env:
-          PIPX_DEFAULT_PYTHON: ${{ steps.python.outputs.python-path }}
-        run: pipx run scripts/readme_gate.py --self-test
+          PYTHON: ${{ steps.python.outputs.python-path }}
+        run: pipx run --python "$PYTHON" scripts/readme_gate.py --self-test
       - name: Check README.md
         env:
-          PIPX_DEFAULT_PYTHON: ${{ steps.python.outputs.python-path }}
-        run: pipx run scripts/readme_gate.py README.md
+          PYTHON: ${{ steps.python.outputs.python-path }}
+        run: pipx run --python "$PYTHON" scripts/readme_gate.py README.md
