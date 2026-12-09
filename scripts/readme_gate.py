@@ -64,6 +64,7 @@ DIALECT = re.compile(
     r"|^:::.*$",
     re.M,
 )
+ASTRAL = re.compile("[\U00010000-\U0010ffff]")
 FOLD = str.maketrans("áéíóúü", "aeiouu")  # glin-profanity matches "culo" inside "artículo"
 
 
@@ -166,7 +167,8 @@ class Prose:
         self.tool.close()
 
     def check(self, block: Block) -> list[Finding]:
-        query = {"text": block.text, "language": self.cfg["language"], "level": "picky"}
+        # LanguageTool counts offsets in UTF-16 units: one stand-in per astral character keeps them aligned.
+        query = {"text": ASTRAL.sub("\ufffd", block.text), "language": self.cfg["language"], "level": "picky"}
         if self.cfg["languagetool"]["disabled_rules"]:
             query["disabledRules"] = ",".join(self.cfg["languagetool"]["disabled_rules"])
         try:
@@ -290,7 +292,10 @@ def self_test(cfg: dict, prose: Prose, profanity: Profanity) -> int:
     failures += [f"clean line flagged: {f}" for f in found if f.line == clean_line]
     if not any(f.check == "structure" for f in gate("# Hola\n", cfg | {"min_words": 50}, prose, profanity)):
         failures.append("an emptied document was accepted")
-    print("\n".join(failures) or f"self-test: {len(expected) + 2} checks passed")
+    quoted = [f.message for f in prose.check(Block(1, "\U0001f600 Un texto con un errror dentro."))]
+    if not any("«errror»" in message for message in quoted):
+        failures.append(f"findings after an emoji quote the wrong text: {quoted}")
+    print("\n".join(failures) or f"self-test: {len(expected) + 3} checks passed")
     return 1 if failures else 0
 
 
