@@ -66,6 +66,17 @@ DIALECT = re.compile(
 )
 ASTRAL = re.compile("[\U00010000-\U0010ffff]")
 FOLD = str.maketrans("áéíóúü", "aeiouu")  # glin-profanity matches "culo" inside "artículo"
+FIXES = {  # how to repair each kind of finding, printed once under the list
+    "characters": "type the text again by hand: emoji, look-alike letters and invisible characters are not allowed",
+    "hidden": "delete the HTML or the comment: everything in the README must be visible on the page",
+    "markdown": "fix the Markdown; every MD rule is explained at https://github.com/DavidAnson/markdownlint/blob/main/doc/Rules.md",
+    "structure": "keep exactly one top-level title (# ...) and enough text under it",
+    "profanity": "choose another word: the README is the first thing visitors read",
+    "spelling": "correct the word; a correct name the dictionary does not know goes in the vocabulary of "
+                "readme-gate.toml, through its own pull request into develop",
+    "writing": "rewrite the phrase as the message suggests",
+    "language": "write the sentence in the language of the document",
+}
 
 
 class GateError(Exception):
@@ -184,7 +195,9 @@ class Prose:
                 continue
             check = "spelling" if match["rule"]["issueType"] == "misspelling" else "writing"
             line = block.line + block.text.count("\n", 0, start)
-            found.append(Finding(line, check, f"«{block.text[start:end]}»: {match['message']} [{match['rule']['id']}]"))
+            fix = ", ".join(f"«{r['value']}»" for r in match["replacements"][:3])
+            suggestion = f" Suggested: {fix}." if fix else ""
+            found.append(Finding(line, check, f"«{block.text[start:end]}»: {match['message']}{suggestion} [{match['rule']['id']}]"))
         # LanguageTool's Spanish speller accepts runs of English words, so the language of
         # each sentence is judged separately, after removing approved names and titles.
         masked = self.vocabulary.sub(lambda m: " " * len(m[0]), block.text)
@@ -246,6 +259,8 @@ def report(found: list[Finding], name: str) -> None:
         print(f"{name}:{finding.line}: [{finding.check}] {message}")
         if os.environ.get("GITHUB_ACTIONS") == "true":
             print(f"::error file={name},line={finding.line},title=README gate ({finding.check})::{escape(message)}")
+    for check in dict.fromkeys(finding.check for finding in found):
+        print(f"  To fix {check}: {FIXES[check]}")
     print(f"README gate: {len(found)} finding(s) in {name}" if found else f"README gate: {name} is clean")
 
 
@@ -290,6 +305,7 @@ def self_test(cfg: dict, prose: Prose, profanity: Profanity) -> int:
     seen = {(f.line, f.check) for f in found}
     failures = [f"line {n} ({parts[n - 1]!r}): expected a '{c}' finding" for n, c in expected.items() if (n, c) not in seen]
     failures += [f"clean line flagged: {f}" for f in found if f.line == clean_line]
+    failures += [f"no fix is written for '{c}' findings" for c in sorted({c for c, _ in TRICKS} - FIXES.keys())]
     if not any(f.check == "structure" for f in gate("# Hola\n", cfg | {"min_words": 50}, prose, profanity)):
         failures.append("an emptied document was accepted")
     quoted = [f.message for f in prose.check(Block(1, "\U0001f600 Un texto con un errror dentro."))]
