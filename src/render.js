@@ -6,12 +6,14 @@ import { tableOfContents } from "../vendor/markdown-engine/markdown/tableOfConte
 
 export function renderArticle() {
   return renderHtml(parse(source), {
-    wrapperClass: "markdown-body",
+    wrapperClass: "markdown-body md-numbered",
     blockState: false,
     externalLinks: true,
     headingAnchors: true,
     footnotes: "section",
     codeFrames: true,
+    blockAttributes: true,
+    styleBlocks: true,
     transform: [uniqueHeadingIds(), tableOfContents()],
   });
 }

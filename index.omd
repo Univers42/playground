@@ -34,9 +34,7 @@ año del Código Civil, aún vigente en parte
 :::
 :::
 
-:::chapters
-**Recorrido**
-
+:::card Recorrido {.chapters}
 [[toc]]
 :::
 
@@ -54,7 +52,7 @@ La Revolución francesa de 1789 desmanteló la vieja jerarquía y abrió oportun
 :::
 :::
 
-:::pullquote
+:::quote
 > Su carrera creció en el espacio abierto por una revolución: primero como general victorioso, después como político que supo convertir la popularidad militar en poder.
 :::
 
@@ -70,7 +68,7 @@ En 1802 fue designado cónsul vitalicio. Dos años más tarde se coronó emperad
 
 En la cima de su poder, Francia dominaba directa o indirectamente gran parte de Europa continental. Napoleón reorganizó territorios y colocó a familiares y aliados en varios tronos. En 1806 disolvió el Sacro Imperio Romano Germánico e impulsó el Sistema Continental, un intento de aislar económicamente a Gran Bretaña que resultó difícil de imponer.
 
-:::campaigns
+:::grid {.numbered}
 :::card Italia · 1796–1797
 Victorias en Lodi, Arcole y Rivoli dan fama nacional a Napoleón y obligan a Austria a negociar.
 :::
@@ -117,7 +115,7 @@ Art. 544. La propriété est le droit de jouir et disposer
 :::
 :::
 
-:::grid
+:::grid {.reforms}
 :::card Administración
 Prefectos nombrados por el gobierno dirigían los departamentos.
 :::
@@ -155,7 +153,7 @@ El **18 de junio de 1815**, las fuerzas de Napoleón fueron derrotadas en Waterl
 
 ## Un legado en disputa {#un-legado-en-disputa}
 
-:::ledger
+:::compare
 :::column
 **Lo que construyó**
 
@@ -172,7 +170,7 @@ El **18 de junio de 1815**, las fuerzas de Napoleón fueron derrotadas en Waterl
 :::
 :::
 
-:::pullquote
+:::quote
 > Su legado no cabe en una estatua ni en una sola victoria: sigue siendo un debate sobre el poder, la reforma y el precio de la ambición.
 :::
 
@@ -215,3 +213,18 @@ El **18 de junio de 1815**, las fuerzas de Napoleón fueron derrotadas en Waterl
 :::
 
 [^calendario]: Las fechas corresponden al calendario gregoriano, salvo cuando se indica el calendario revolucionario.
+
+```css style
+/* This page's own touches, kept in the page: the engine's layers lose to them. */
+.markdown-body { --md-chapter-label: "Capítulo "; }
+.md-container-hero { min-height: min(82vh, 52rem); }
+.md-container-hero h1 { font-size: clamp(3rem, 8.5vw, 6.2rem); font-weight: 500; line-height: 0.95; }
+.md-container-hero img { box-shadow: 0 0 0 8px var(--md-color-surface), 0 0 0 9px var(--md-color-border), var(--md-shadow); }
+.md-container-stat strong { font-size: 2.8rem; font-weight: 500; }
+.chapters .md-container-toc > ul { columns: 2 16rem; column-gap: var(--md-space-5); }
+.chapters .md-container-toc a { color: var(--md-color-text); font-family: var(--md-font-heading); font-size: 1.12rem; }
+.md-container-card[data-params]::before { color: var(--md-color-text); font-size: 1.2rem; }
+.md-container-timeline li > p > strong:first-child { font-size: 1.15rem; }
+.md-container-compare > .md-container-column > p:first-child strong { font-family: var(--md-font-heading); font-size: 1.35rem; font-weight: 500; }
+.md-code-title { color: var(--md-color-link); font-family: var(--md-font-heading); font-size: 1rem; font-style: italic; }
+```
