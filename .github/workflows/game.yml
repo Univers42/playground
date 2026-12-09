@@ -1,0 +1,61 @@
+name: Contribution game
+
+# Each of these events can earn points. The board is recomputed from GitHub on every run.
+# Pull requests from forks get a read-only token, so they count through the checks they trigger.
+on:
+  issues:
+    types: [opened, closed, reopened, labeled, unlabeled]
+  issue_comment:
+    types: [created]
+  discussion:
+    types: [created, answered]
+  discussion_comment:
+    types: [created]
+  gollum:
+  fork:
+  watch:
+    types: [started]
+  workflow_run:
+    workflows: [README quality gate, Contribution conventions]
+    types: [completed]
+  workflow_dispatch:
+
+permissions: {}
+
+# One run at a time; a newer pending run replaces an older one, which is fine because each run recomputes everything.
+concurrency:
+  group: game
+  cancel-in-progress: false
+
+jobs:
+  scoreboard:
+    if: vars.SCOREBOARD_ISSUE != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+      discussions: read
+      issues: write
+      pull-requests: read
+    steps:
+      - name: Check out the game
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Self-test
+        run: python3 scripts/game.py --self-test
+      # ponytail: a minute of debounce keeps a busy seminar under the token's 1,000 API calls an hour;
+      # upgrade path: a scheduled run instead of one per event.
+      - name: Let a burst of events settle
+        if: github.event_name != 'workflow_dispatch'
+        run: sleep 60
+      - name: Update the scoreboard
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          GAME_ORGANIZERS: ${{ vars.GAME_ORGANIZERS }}
+          SCOREBOARD_ISSUE: ${{ vars.SCOREBOARD_ISSUE }}
+        run: |
+          python3 scripts/game.py > scoreboard.md
+          gh issue edit "$SCOREBOARD_ISSUE" --body-file scoreboard.md

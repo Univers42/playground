@@ -68,6 +68,18 @@ git config core.hooksPath .githooks
 
 En cada pull request, la comprobación `conventions` aplica las mismas reglas con [commitlint](https://commitlint.js.org/) al título y a cada commit, revisa el nombre y el destino de la rama, y pide que la descripción enlace el issue que resuelve. Si un commit no cumple, corrígelo con `git commit --amend` (o `git rebase -i` para los anteriores) y vuelve a enviar tu rama con `git push --force-with-lease`. Reescribir tu propia rama está permitido; reescribir `develop` o `main`, no.
 
+## El juego
+
+Durante el seminario, cada acción que te enseña GitHub suma puntos. El [marcador](https://github.com/Univers42/playground/issues/33) se actualiza solo uno o dos minutos después de cada acción, y explica cuántos puntos vale cada una.
+
+1. Elige un issue, el que quieras, y comenta que lo tomas. Puedes cambiar cualquier cosa: el texto, los estilos, el HTML, el Markdown…
+2. Abre una pull request y consigue que pase todas las comprobaciones.
+3. Intenta engañarlas: faltas de ortografía, palabrotas, otro idioma, un nombre de rama inventado, un commit sin formato. Que te pillen suma puntos; corregirlo hasta que todo salga en verde suma más.
+4. Revisa las pull requests de los demás, edita la [wiki](https://github.com/Univers42/playground/wiki/Contribution-Game) y participa en las discusiones.
+5. Si encuentras un fallo real en las comprobaciones, cuéntalo en un issue. Si los organizadores lo confirman, le ponen la etiqueta `hole-found`, que es lo que más puntos da.
+
+Los organizadores no juegan, y cada acción cuenta solo hasta un tope, así que repetir lo mismo deja de sumar enseguida. La primera vez que abres una pull request, un organizador tiene que aprobar que se ejecuten las comprobaciones: avisa si tarda. Las palabrotas son para poner a prueba el control y nunca van dirigidas a una persona: el [código de conducta](./CODE_OF_CONDUCT.md) se aplica también al juego.
+
 ## Condiciones para contribuir
 
 Al enviar una contribución, confirmas que la has creado tú o que tienes permiso para enviarla. Las contribuciones están sujetas a la [LICENCIA](./LICENSE) del repositorio; el envío no transfiere los derechos de autor ni concede derechos distintos de los establecidos en ella.
