@@ -10,7 +10,7 @@
 # ///
 """README quality gate. It wires existing engines together and maps their results to lines.
 
-Usage:  pipx run scripts/readme_gate.py [README.md] [--config readme-gate.toml]
+Usage:  pipx run scripts/readme_gate.py [README.md] [--config .github/readme-gate.toml]
         pipx run scripts/readme_gate.py --self-test
 Exit:   0 clean, 1 findings, 2 the gate could not run (a failure, never a pass)
 Needs:  Java 17+ (LanguageTool) and Node.js (markdownlint, through npx).
@@ -23,7 +23,7 @@ Engines:
   markdown-it-py     the text a reader really sees  github.com/executablebooks/markdown-it-py
 
 The README is data: nothing in it can configure or silence a check. Policy lives in
-readme-gate.toml and .markdownlint-cli2.jsonc, which CI reads from the base branch.
+.github/readme-gate.toml and .github/.markdownlint-cli2.jsonc, which CI reads from the base branch.
 """
 
 from __future__ import annotations
@@ -73,7 +73,7 @@ FIXES = {  # how to repair each kind of finding, printed once under the list
     "structure": "keep exactly one top-level title (# ...) and enough text under it",
     "profanity": "choose another word: the README is the first thing visitors read",
     "spelling": "correct the word; a correct name the dictionary does not know goes in the vocabulary of "
-                "readme-gate.toml, through its own pull request into develop",
+                ".github/readme-gate.toml, through its own pull request into develop",
     "writing": "rewrite the phrase as the message suggests",
     "language": "write the sentence in the language of the document",
 }
@@ -144,7 +144,7 @@ def read_blocks(text: str) -> tuple[list[Block], list[Finding], int]:
 
 
 def check_markdown(text: str, lines: list[str], title_line: int) -> list[Finding]:
-    command = ["npx", "--yes", MARKDOWNLINT, "--config", str(ROOT / ".markdownlint-cli2.jsonc"), "-"]
+    command = ["npx", "--yes", MARKDOWNLINT, "--config", str(ROOT / ".github/.markdownlint-cli2.jsonc"), "-"]
     try:
         run = subprocess.run(command, input=text, capture_output=True, text=True, timeout=300, cwd=ROOT, check=False)
     except (OSError, subprocess.TimeoutExpired) as error:
@@ -318,7 +318,7 @@ def self_test(cfg: dict, prose: Prose, profanity: Profanity) -> int:
 def main() -> int:
     parser = argparse.ArgumentParser(description="README quality gate")
     parser.add_argument("readme", nargs="?", default="README.md")
-    parser.add_argument("--config", default=str(ROOT / "readme-gate.toml"))
+    parser.add_argument("--config", default=str(ROOT / ".github/readme-gate.toml"))
     parser.add_argument("--self-test", action="store_true", help="prove the gate catches known tricks")
     args = parser.parse_args()
     try:

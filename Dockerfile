@@ -18,7 +18,7 @@ COPY Makefile ./
 COPY .github/workflows/pages.yml .github/workflows/
 RUN make node_modules/vite/package.json vendor/markdown-engine
 COPY scripts/readme_gate.py scripts/
-COPY readme-gate.toml .markdownlint-cli2.jsonc ./
+COPY .github/readme-gate.toml .github/.markdownlint-cli2.jsonc .github/
 RUN pipx run --python python3.12 scripts/readme_gate.py --self-test
 COPY scripts/conventions.py scripts/
 RUN npx --yes "$(grep -o '@commitlint/cli@[0-9.]*' scripts/conventions.py)" --version

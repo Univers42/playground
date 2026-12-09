@@ -26,7 +26,7 @@ make check
 
 Necesitas Java 17 o posterior, Node.js 22, Python 3.12 y `pipx`. Si te falta alguno, `make` te dice dónde conseguirlo, y `make docker-check` hace lo mismo dentro de un contenedor.
 
-Si un nombre propio o un título correcto aparece como error ortográfico, pide que se añada a `vocabulary` en `readme-gate.toml`. El control no entiende el sentido de las frases: revisa también que lo que escribes sea cierto y comprueba los enlaces que añadas.
+Si un nombre propio o un título correcto aparece como error ortográfico, pide que se añada a `vocabulary` en `.github/readme-gate.toml`. El control no entiende el sentido de las frases: revisa también que lo que escribes sea cierto y comprueba los enlaces que añadas.
 
 ## Ramas y mensajes de commit
 
