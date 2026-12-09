@@ -159,7 +159,7 @@ Los departamentos y las fronteras redibujadas reorganizaron el mapa administrati
 :::
 :::
 
-## El precio de la expansión {#el-precio-de-la-expansion}
+## El precio de la expansión {#el-precio-de-la-expansion .somber}
 
 El poder napoleónico también se sostuvo mediante censura, vigilancia, ocupación y guerra. La campaña de España se convirtió en un conflicto prolongado; la invasión de Rusia en 1812 terminó con la destrucción de gran parte del ejército, debilitado por el hambre, las enfermedades, el frío y el colapso de los suministros.
 
@@ -249,6 +249,8 @@ El **18 de junio de 1815**, las fuerzas de Napoleón fueron derrotadas en Waterl
 .md-container-card[data-params]::before { color: var(--md-color-text); font-size: 1.2rem; }
 .md-container-timeline li > p > strong:first-child { font-size: 1.15rem; }
 .md-container-compare > .md-container-column > p:first-child strong { font-family: var(--md-font-heading); font-size: 1.35rem; font-weight: 500; }
+h2.somber::before { color: var(--md-color-danger); }
+.markdown-body > h2.somber { border-bottom-color: color-mix(in srgb, var(--md-color-danger) 45%, transparent); }
 .md-tabs > label { font-family: var(--md-font-heading); font-size: 1.05rem; font-style: italic; font-weight: 500; }
 .md-container-steps li > p > strong:first-child { font-size: 1.3rem; font-weight: 500; }
 ```
