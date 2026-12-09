@@ -6,6 +6,7 @@
 - The title and every commit follow commitlint.config.mjs.
 
 Usage:  conventions.py BASE HEAD     pull request data in HEAD_REF, BASE_REF, PR_TITLE, PR_BODY
+        conventions.py --local       before a push: your branch and the commits it would bring (make check)
         conventions.py --self-test   prove the rules, and that the local hook and CI agree
 Exit:   0 clean, 1 findings, 2 the check could not run.
 """
@@ -30,6 +31,14 @@ PROBLEM = re.compile(r"^✖\s+(.+\[[\w-]+\])$", re.MULTILINE)
 EMPTY = ("[type-empty]", "[scope-empty]", "[subject-empty]")
 NO_HEADER = ("the first line must read 'type(scope): Description', for example "
              "'docs(readme): Corrige la fecha de la batalla de Lodi' [header-format]")
+FIXES = {  # how to repair each kind of problem, printed once under the list
+    "branch": "rename it with git branch -m feature/<topic>; an open pull request cannot change branch, so open a new one",
+    "description": "edit the description of the pull request on GitHub; the check runs again by itself",
+    "title": "edit the title of the pull request on GitHub so that it reads like a commit message",
+    "commit": "reword it with git commit --amend (last commit) or git rebase -i <base> (older ones), "
+              "then git push --force-with-lease",
+}
+ACTIONS = os.environ.get("GITHUB_ACTIONS") == "true"
 
 
 class CannotRun(Exception):
@@ -64,18 +73,37 @@ def lint(message: str) -> list[str]:
     return problems
 
 
-def commits(base: str, head: str) -> list[tuple[str, str]]:
+def git(*args: str) -> str:
+    run = subprocess.run(["git", *args], capture_output=True, text=True, timeout=60, check=False)
+    if run.returncode:
+        raise CannotRun(f"git {args[0]} failed: {run.stderr.strip()}")
+    return run.stdout.strip()
+
+
+def commits(base: str, head: str, published: str = "origin/main") -> list[tuple[str, str]]:
     """The commits to judge. Those already in main are published and cannot be rewritten, so a back-merge
     of main into develop never judges them again."""
-    log = subprocess.run(["git", "log", "--no-merges", "--reverse", "--format=%h%x00%B%x1e", f"{base}..{head}",
-                          "^origin/main"], capture_output=True, text=True, check=False)
-    if log.returncode:
-        raise CannotRun(f"git log failed: {log.stderr.strip()}")
-    return [tuple(record.strip("\n").split("\x00", 1)) for record in log.stdout.split("\x1e") if record.strip()]
+    log = git("log", "--no-merges", "--reverse", "--format=%h%x00%B%x1e", f"{base}..{head}", f"^{published}")
+    return [tuple(record.strip("\n").split("\x00", 1)) for record in log.split("\x1e") if record.strip()]
 
 
 def escape(value: str) -> str:  # contributor text must never become a workflow command
     return value.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+
+
+def say(where: str, problem: str) -> None:
+    """One problem: an annotation on GitHub, a plain line in a terminal."""
+    print(f"::error title=Conventions ({where})::{escape(problem)}" if ACTIONS else f"✖ {where}: {problem}")
+
+
+def report(found: list[tuple[str, str]], clean: str) -> int:
+    for where, problem in found:
+        say(where, problem)
+    for kind in dict.fromkeys(where.split()[0] for where, _ in found):
+        if kind in FIXES:
+            print(f"  To fix the {kind}: {FIXES[kind]}")
+    print(f"{len(found)} problem(s). Rules: {RULES}" if found else clean)
+    return 1 if found else 0
 
 
 def check(base: str, head: str) -> int:
@@ -86,10 +114,28 @@ def check(base: str, head: str) -> int:
     found += [("title", p) for p in lint(os.environ["PR_TITLE"])]
     for sha, message in commits(base, head):
         found += [(f"commit {sha}", p) for p in lint(message)]
-    for where, problem in found:
-        print(f"::error title=Conventions ({where})::{escape(problem)}")
-    print(f"{len(found)} problem(s). Rules: {RULES}" if found else "The pull request follows the conventions.")
-    return 1 if found else 0
+    return report(found, "The pull request follows the conventions.")
+
+
+def local() -> int:
+    """Before a push: the branch name and the commits a pull request would bring. Its title and its
+    'Closes #<number>' do not exist yet; CI checks them on the pull request."""
+    head = git("branch", "--show-current")
+    target = TARGET.get(head.partition("/")[0], "develop")
+    refs = set(git("for-each-ref", "--format=%(refname:short)", "refs/remotes").split())
+    remote = next((name for name in ("upstream", "origin") if f"{name}/{target}" in refs), None)
+    if not remote:
+        raise CannotRun(f"there is no upstream/{target} to compare with. Run: git fetch upstream (if git says "
+                        "upstream does not exist: git remote add upstream https://github.com/Univers42/playground.git)")
+    if head in ("", "develop", "main"):
+        found = [(head or "HEAD", "work on a branch of your own: git switch -c feature/<topic> takes your changes along")]
+    else:
+        found = [("branch", p) for p in branch_problems(head, target)]
+    base = git("merge-base", f"{remote}/{target}", "HEAD")
+    mine = commits(base, "HEAD", f"{remote}/main" if f"{remote}/main" in refs else base)
+    found += [(f"commit {sha}", p) for sha, message in mine for p in lint(message)]
+    return report(found, f"Branch {head} and its {len(mine)} new commit(s) follow the conventions. The title "
+                         "and 'Closes #<number>' are checked on the pull request.")
 
 
 def hook_accepts(message: str) -> bool:
@@ -142,7 +188,7 @@ def self_test() -> int:
         failures += [f"{tool} {'rejects' if ok else 'accepts'} {message.splitlines()[0]!r}"
                      for tool, accepted in verdicts.items() if accepted != ok]
     for failure in failures:
-        print(f"::error title=Conventions (self-test)::{escape(failure)}")
+        say("self-test", failure)
     checks = len(branches) + 4 + 4 + 1 + 1 + 2 * len(messages)
     print(f"self-test: {checks - len(failures)}/{checks} checks passed")
     return 2 if failures else 0
@@ -152,12 +198,14 @@ def main(argv: list[str]) -> int:
     try:
         if argv == ["--self-test"]:
             return self_test()
+        if argv == ["--local"]:
+            return local()
         if len(argv) == 2:
             return check(*argv)
         print(__doc__, file=sys.stderr)
         return 2
     except (CannotRun, KeyError) as error:
-        print(f"::error title=Conventions (could not run)::{escape(str(error))}")
+        say("could not run", str(error))
         return 2
 
 

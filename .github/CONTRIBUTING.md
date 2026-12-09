@@ -18,11 +18,13 @@ Mantén los cambios centrados en el tema y distingue los hechos establecidos de 
 
 Cada solicitud de cambios pasa por un control automático de calidad de `README.md`. El control comprueba la estructura del Markdown, la ortografía y la gramática, que todo el texto esté en español, que no haya palabras vulgares ni coloquiales, y que no haya contenido oculto (HTML, comentarios, caracteres invisibles o emojis). El archivo no puede desactivar ninguna comprobación, y las reglas se leen siempre de la rama de destino, nunca de tu propuesta.
 
-Para ejecutarlo antes de enviar tu propuesta necesitas Java 17 o posterior, Node.js y `pipx`:
+Antes de enviar tu propuesta, pasa en tu equipo las mismas comprobaciones que la integración continua. Cada error llega con la forma de corregirlo:
 
 ```sh
-pipx run scripts/readme_gate.py
+make check
 ```
+
+Necesitas Java 17 o posterior, Node.js 22, Python 3.12 y `pipx`. Si te falta alguno, `make` te dice dónde conseguirlo, y `make docker-check` hace lo mismo dentro de un contenedor.
 
 Si un nombre propio o un título correcto aparece como error ortográfico, pide que se añada a `vocabulary` en `readme-gate.toml`. El control no entiende el sentido de las frases: revisa también que lo que escribes sea cierto y comprueba los enlaces que añadas.
 
@@ -60,7 +62,7 @@ tipo(ámbito): Descripción que empieza en mayúscula y no termina en punto
 
 Ejemplo: `docs(readme): Corrige la fecha de la batalla de Lodi`.
 
-Activa una vez en tu clon el hook que revisa cada mensaje al hacer commit. Es el `commit-msg` de [Univers42/scripts](https://github.com/Univers42/scripts):
+La primera vez que ejecutas `make`, activa en tu clon el hook que revisa cada mensaje al hacer commit. Es el `commit-msg` de [Univers42/scripts](https://github.com/Univers42/scripts). Sin `make`, actívalo así:
 
 ```sh
 git config core.hooksPath .githooks

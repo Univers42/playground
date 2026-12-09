@@ -29,6 +29,8 @@ words = [
   "Andrew Roberts", "Arcole", "Encyclopaedia Britannica", "Gebhard Leberecht von Blücher",
   "Les Invalides", "Lodi", "Napoleon.org", "Napoleon: A Life", "Napoleon: The Path to Power",
   "Philip Dwyer", "Rivoli", "Saint-Domingue", "lycées", "mar. 1815", "École Militaire",
+  # The seminar the repository was built for, and the people who give it.
+  "DevOps", "LESdylan", "Playground", "Seyed Mostafa Hashemian", "Univers42",
 ]
 
 [profanity]
