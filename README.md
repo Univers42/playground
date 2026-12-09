@@ -1,10 +1,39 @@
-# Napoleón Bonaparte
+# Playground: aprende GitHub jugando
 
-**Una página de historia escrita en un solo archivo de texto.** Este proyecto genera una página web sobre Napoleón Bonaparte (1769–1821) a partir de `index.omd`, un documento con marcas sencillas. El motor convierte ese texto en HTML ya maquetado: portada, cifras, capítulos numerados, tarjetas, pestañas, cronología y notas.
+**Un repositorio de prácticas en el que cada contribución puntúa.** Abrir una incidencia, proponer un cambio, revisar el trabajo de otra persona o editar la wiki suma puntos en el [marcador](https://github.com/Univers42/playground/issues/33). Las comprobaciones automáticas contestan en uno o dos minutos y dicen qué corregir. Intentar engañarlas también forma parte del juego.
 
-Página publicada: <https://univers42.github.io/playground/>
+## Por qué existe
+
+Lo construyó [LESdylan](https://github.com/LESdylan), de la comunidad [Univers42](https://github.com/Univers42), para el seminario sobre GitHub y la mentalidad DevOps que imparte junto con Seyed Mostafa Hashemian y Diego Barba en la Universidad Rey Juan Carlos: dos horas de charla y de ejercicios guiados para una treintena de estudiantes.
+
+Explicar GitHub no basta: hay que equivocarse delante de una integración continua que contesta. Aquí equivocarse sale barato, porque cada error se ve al momento, llega con su solución y no rompe nada. Al terminar sabrás trabajar en equipo sobre un mismo proyecto: ramas, mensajes de confirmación claros, solicitudes de cambio, revisiones y comprobaciones automáticas.
+
+## Cómo se juega
+
+1. Elige una incidencia abierta o abre la tuya.
+2. Haz tu copia del repositorio y crea una rama `feature/...` a partir de `develop`.
+3. Cambia lo que quieras: el texto, los estilos, el HTML o el Markdown.
+4. Propón el cambio a `develop` y escribe `Closes #<número>` en la descripción.
+5. Lee lo que dicen las comprobaciones, corrige y vuelve a enviarlo hasta que todo quede en verde.
+
+Las reglas, los puntos y sus límites están en la [guía de contribución](.github/CONTRIBUTING.md#el-juego) y en la [wiki](https://github.com/Univers42/playground/wiki/Contribution-Game).
+
+## Primeros pasos
+
+Clona tu copia, entra en la carpeta y ejecuta `make`. La primera vez descarga el motor y las herramientas; después genera la página y la sirve en <http://localhost:8000>. Para verla necesitas `git`, Node.js 22 y Python 3. Para revisarla, también Java 17 y `pipx`.
+
+| Orden | Qué hace |
+|:--|:--|
+| `make` | Genera la página y la sirve en tu equipo. |
+| `make check` | Pasa las comprobaciones de la integración continua y explica cómo corregir cada error. |
+| `make docker` | Hace lo mismo dentro de un contenedor, por si te falta alguna herramienta. |
+| `make help` | Muestra todas las órdenes. |
+
+Si falta una herramienta, `make` dice cuál y dónde conseguirla. Si prefieres no instalar nada, basta con Docker: escribe `make docker` para ver la página y `make docker-check` para revisarla. La primera revisión tarda unos minutos, porque descarga el corrector LanguageTool. En Windows, trabaja dentro de WSL.
 
 ## Qué cuenta la página
+
+La página publicada en <https://univers42.github.io/playground/> recorre la vida de Napoleón Bonaparte (1769–1821). Todo su contenido sale de `index.omd`, un único archivo de texto que el motor convierte en HTML maquetado.
 
 | Año | Punto de inflexión |
 |:---:|:--|
@@ -15,14 +44,6 @@ Página publicada: <https://univers42.github.io/playground/>
 | **1821** | Muere en Santa Elena; en 1840 sus restos llegan a París. |
 
 La página no ofrece una marcha triunfal: junto a las reformas que perduraron, recuerda la censura, la guerra y el restablecimiento de la esclavitud en las colonias.
-
-## Cómo se construye
-
-- `index.omd` contiene todo el contenido y los retoques de estilo propios de la página.
-- El motor de Markdown, fijado a una versión concreta en `.github/workflows/pages.yml`, aporta los bloques y los temas.
-- `src/site.css` solo dibuja la cabecera y el pie.
-
-Para generarla en local, con el motor en `vendor/markdown-engine`: `npm run build`. El resultado queda en `dist/index.html`. Cada envío a la rama principal publica la página y pasa el control de calidad de este documento.
 
 ## Para seguir explorando
 
