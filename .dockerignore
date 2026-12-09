@@ -1,0 +1,6 @@
+# The image downloads its own tools: never copy the host's builds, its platform-specific modules or its engine.
+node_modules
+dist
+vendor
+.claude
+.vite
