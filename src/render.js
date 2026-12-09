@@ -1,20 +1,21 @@
 import source from "../index.omd?raw";
-import { headingAttributes, uniqueHeadingIds } from "../vendor/markdown-engine/markdown/headings.ts";
+import { docsPreset } from "../vendor/markdown-engine/markdown/docsPreset.ts";
 import { parse } from "../vendor/markdown-engine/markdown/parser.ts";
-import { renderHtml } from "../vendor/markdown-engine/markdown/renderers/html.ts";
-import { tableOfContents } from "../vendor/markdown-engine/markdown/tableOfContents.ts";
+import { renderDocument } from "../vendor/markdown-engine/markdown/renderers/renderDocument.ts";
 
+// The front matter is flat `key: value` lines; ponytail: no YAML parser until a page needs nesting.
+function readMeta(text) {
+  return Object.fromEntries(
+    text.split("\n").map((line) => line.match(/^(\w+):\s*(.*)$/)).filter(Boolean).map((m) => [m[1], m[2]]),
+  );
+}
+
+/** The article's HTML and the page's front matter (title, description, image). */
 export function renderArticle() {
-  return renderHtml(parse(source), {
+  const { html, frontMatter } = renderDocument(parse(source), docsPreset({
     wrapperClass: "markdown-body md-numbered",
-    blockState: false,
-    externalLinks: true,
-    headingAnchors: true,
-    footnotes: "section",
-    codeFrames: true,
-    tabs: true,
-    blockAttributes: true,
     styleBlocks: true,
-    transform: [headingAttributes(), uniqueHeadingIds(), tableOfContents()],
-  });
+    frontMatter: readMeta,
+  }));
+  return { html, meta: frontMatter?.data ?? {} };
 }

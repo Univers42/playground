@@ -19,6 +19,8 @@ try {
     ...styles.map((file) => readFile(`${root}/${file}`, "utf8")),
   ]);
   const stylesheet = sheets.join("\n");
+  const { html: article, meta } = renderArticle();
+  const attr = (text) => String(text ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
   const html = `<!doctype html>
 <html lang="es" data-color-scheme="imperial">
   <head>
@@ -26,19 +28,19 @@ try {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Una introducción a la vida, el imperio y el legado de Napoleón Bonaparte."
+      content="${attr(meta.description)}"
     />
     <meta name="theme-color" content="#1a1114" />
-    <meta property="og:title" content="Napoleón Bonaparte: vida, imperio y legado" />
-    <meta property="og:image" content="img/napoleon-alpes.jpg" />
+    <meta property="og:title" content="${attr(meta.title)}" />
+    <meta property="og:image" content="${attr(meta.image)}" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;600&display=swap"
     />
-    <link rel="preload" as="image" href="img/napoleon-alpes.jpg" />
-    <title>Napoleón Bonaparte: vida, imperio y legado</title>
+    <link rel="preload" as="image" href="${attr(meta.image)}" />
+    <title>${attr(meta.title)}</title>
     <style>
 ${stylesheet}
     </style>
@@ -59,7 +61,7 @@ ${stylesheet}
       <div class="reading-progress" aria-hidden="true"></div>
     </header>
     <main id="article">
-${renderArticle()}
+${article}
     </main>
     <footer class="site-footer">
       <div class="site-footer-inner">
