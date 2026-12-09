@@ -26,7 +26,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Univers42/markdown-engine
-          ref: 5839b44d9b41ba2559108905524898c7343d2292
+          ref: 43634d10b172e5924f360c265d5f70e2dbc48c60
           path: vendor/markdown-engine
       - name: Set up Node.js
         uses: actions/setup-node@v4

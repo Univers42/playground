@@ -77,27 +77,35 @@ En cinco años pasó de general a emperador:
 
 Conservó instituciones nacidas de la Revolución, pero concentró la autoridad en el ejecutivo y restringió la prensa y la oposición.
 
+:::figure
+![La coronación de Napoleón, de Jacques-Louis David](img/coronacion.jpg)
+
+*Jacques-Louis David, «La consagración del emperador Napoleón» (1805–1807). Notre-Dame, 2 de diciembre de 1804: Napoleón corona a Josefina. Museo del Louvre.*
+:::
+
 ### Un imperio en expansión {#un-imperio-en-expansion}
 
 En la cima de su poder, Francia dominaba directa o indirectamente gran parte de Europa continental. Napoleón reorganizó territorios y colocó a familiares y aliados en varios tronos. En 1806 disolvió el Sacro Imperio Romano Germánico e impulsó el Sistema Continental, un intento de aislar económicamente a Gran Bretaña que resultó difícil de imponer.
 
+*Borde verde: victoria · ámbar: resultado incierto · rojo: derrota.*
+
 :::grid {.numbered}
-:::card Italia · 1796–1797
+:::card Italia · 1796–1797 {.won}
 Victorias en Lodi, Arcole y Rivoli dan fama nacional a Napoleón y obligan a Austria a negociar.
 :::
-:::card Egipto · 1798–1799
+:::card Egipto · 1798–1799 {.mixed}
 La victoria en las Pirámides contrasta con la derrota naval del Nilo, que deja aislado al ejército francés.
 :::
-:::card Austerlitz · 1805
+:::card Austerlitz · 1805 {.won}
 La derrota de los ejércitos austríaco y ruso consolida el predominio francés en Europa central.
 :::
-:::card Península ibérica · 1808–1814
+:::card Península ibérica · 1808–1814 {.lost}
 La resistencia española y portuguesa, con apoyo británico, convierte la campaña en una guerra prolongada.
 :::
-:::card Rusia · 1812
+:::card Rusia · 1812 {.lost}
 La retirada catastrófica debilita gravemente al ejército multinacional de Napoleón.
 :::
-:::card Leipzig · 1813
+:::card Leipzig · 1813 {.lost}
 La victoria de la coalición obliga a los franceses a retirarse y abre el camino hacia Francia.
 :::
 :::
@@ -172,7 +180,19 @@ La historia de Napoleón no es una marcha inevitable hacia la gloria. Sus reform
 
 Tras la derrota de Leipzig en 1813, los ejércitos aliados invadieron Francia. Napoleón abdicó en abril de 1814 y fue exiliado a la isla de Elba. Escapó en febrero de 1815 y recuperó el poder durante los **Cien Días**, pero las potencias europeas volvieron a movilizarse.
 
-El **18 de junio de 1815**, las fuerzas de Napoleón fueron derrotadas en Waterloo por un ejército aliado dirigido por el duque de Wellington y un ejército prusiano al mando de Gebhard Leberecht von Blücher. Abdicó por segunda vez y fue enviado a Santa Elena, en el Atlántico sur. Murió allí el **5 de mayo de 1821**, a los 51 años. En 1840 sus restos fueron trasladados a París.
+El **18 de junio de 1815**, las fuerzas de Napoleón fueron derrotadas en Waterloo por un ejército aliado dirigido por el duque de Wellington y un ejército prusiano al mando de Gebhard Leberecht von Blücher.
+
+:::tabs
+:::tab Elba · 1814
+El tratado de Fontainebleau le dejó la soberanía de la pequeña isla de Elba, frente a la costa de Toscana. Allí reorganizó la administración, las minas y los caminos, mientras seguía de cerca la situación en Francia.
+:::
+:::tab Los Cien Días · 1815
+Desembarcó en Golfe-Juan el **1 de marzo de 1815** y entró en París el 20 de marzo sin disparar un tiro. Tres meses después, la derrota de Waterloo lo obligó a abdicar por segunda vez, el 22 de junio.
+:::
+:::tab Santa Elena · 1815–1821
+Los británicos lo enviaron a Santa Elena, una isla aislada del Atlántico sur. En Longwood dictó sus recuerdos, base del *Memorial de Santa Elena*. Murió allí el **5 de mayo de 1821**, a los 51 años; en 1840 sus restos fueron trasladados a París.
+:::
+:::
 
 ## Un legado en disputa {#un-legado-en-disputa}
 
@@ -251,6 +271,9 @@ El **18 de junio de 1815**, las fuerzas de Napoleón fueron derrotadas en Waterl
 .md-container-compare > .md-container-column > p:first-child strong { font-family: var(--md-font-heading); font-size: 1.35rem; font-weight: 500; }
 h2.somber::before { color: var(--md-color-danger); }
 .markdown-body > h2.somber { border-bottom-color: color-mix(in srgb, var(--md-color-danger) 45%, transparent); }
+.md-container-card.won { border-top: 3px solid var(--md-color-tip); }
+.md-container-card.mixed { border-top: 3px solid var(--md-color-warning); }
+.md-container-card.lost { border-top: 3px solid var(--md-color-danger); }
 .md-tabs > label { font-family: var(--md-font-heading); font-size: 1.05rem; font-style: italic; font-weight: 500; }
 .md-container-steps li > p > strong:first-child { font-size: 1.3rem; font-weight: 500; }
 ```
