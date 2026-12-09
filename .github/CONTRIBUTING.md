@@ -16,7 +16,7 @@ Mantén los cambios centrados en el tema y distingue los hechos establecidos de 
 4. Revisa las fechas, los nombres, los enlaces, la ortografía y las afirmaciones factuales que hayas modificado.
 5. Abre una solicitud de cambios (pull request) hacia `develop` que explique qué cambiaste y por qué, y que enlace el issue con `Closes #<número>`. Incluye las fuentes de las correcciones o aportaciones factuales.
 
-Cada solicitud de cambios pasa por un control automático de calidad de `README.md`. El control comprueba la estructura del Markdown, la ortografía y la gramática, que todo el texto esté en español, que no haya palabras vulgares ni coloquiales, y que no haya contenido oculto (HTML, comentarios, caracteres invisibles o emojis). El archivo no puede desactivar ninguna comprobación, y las reglas se leen siempre de la rama de destino, nunca de tu propuesta.
+Cada solicitud de cambios pasa por un control automático de calidad de `README.md`. El control comprueba la estructura del Markdown, la ortografía y la gramática, que todo el texto esté en español, que no haya palabras vulgares ni coloquiales, y que no haya contenido oculto (HTML, comentarios, caracteres invisibles o emojis). El archivo no puede desactivar ninguna comprobación, y las reglas se leen siempre de la rama de destino, nunca de tu propuesta. En `napoleon.omd`, el mismo control revisa solo las líneas que añades: no admite palabras vulgares, emojis ni caracteres invisibles o de otros alfabetos.
 
 Antes de enviar tu propuesta, pasa en tu equipo las mismas comprobaciones que la integración continua. Cada error llega con la forma de corregirlo:
 

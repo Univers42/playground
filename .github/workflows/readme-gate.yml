@@ -28,7 +28,8 @@ jobs:
           ref: ${{ github.base_ref || github.ref }}
           persist-credentials: false
       # Only the bytes of README.md cross over from the proposal. Nothing from it is executed.
-      - name: Take README.md from the pull request, as data
+      - name: Take README.md and the article from the pull request, as data
+        id: datos
         if: github.event_name == 'pull_request'
         env:
           PR_NUMBER: ${{ github.event.pull_request.number }}
@@ -42,6 +43,13 @@ jobs:
             exit 1
           fi
           git show FETCH_HEAD:README.md > README.md
+          # The article is judged on the lines the proposal adds: the base copy comes from the checkout.
+          if [ "$(git ls-tree FETCH_HEAD napoleon.omd | cut -c1-6)" != "100644" ]; then
+            echo "::error::napoleon.omd must exist as a regular file in the pull request"
+            exit 1
+          fi
+          cp napoleon.omd "$RUNNER_TEMP/articulo-base.omd"
+          git show FETCH_HEAD:napoleon.omd > "$RUNNER_TEMP/napoleon.omd"
       - name: Set up Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
@@ -70,3 +78,10 @@ jobs:
         env:
           PYTHON: ${{ steps.python.outputs.python-path }}
         run: pipx run --python "$PYTHON" scripts/readme_gate.py README.md
+      # Profanity, emoji, look-alike and invisible characters in what the proposal adds to the article.
+      - name: Check the lines the pull request adds to napoleon.omd
+        if: ${{ !cancelled() && steps.datos.outcome == 'success' }}
+        env:
+          PYTHON: ${{ steps.python.outputs.python-path }}
+        working-directory: ${{ runner.temp }}
+        run: pipx run --python "$PYTHON" "$GITHUB_WORKSPACE/scripts/readme_gate.py" --config "$GITHUB_WORKSPACE/.github/readme-gate.toml" --article articulo-base.omd napoleon.omd
