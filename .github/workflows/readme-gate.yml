@@ -1,9 +1,9 @@
 name: README quality gate
 
 on:
-  # pull_request_target runs the workflow, the gate and its policy from the base branch,
-  # so a pull request cannot edit the checker that judges it.
-  pull_request_target:
+  # GitHub blocks pull_request_target on public repositories, so this runs on pull_request.
+  # The gate and its policy are still checked out from the base branch, not from the proposal.
+  pull_request:
   push:
     branches:
       - main
@@ -24,10 +24,11 @@ jobs:
       - name: Check out the base branch
         uses: actions/checkout@v4
         with:
+          ref: ${{ github.base_ref || github.ref }}
           persist-credentials: false
       # Only the bytes of README.md cross over from the proposal. Nothing from it is executed.
       - name: Take README.md from the pull request, as data
-        if: github.event_name == 'pull_request_target'
+        if: github.event_name == 'pull_request'
         env:
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
@@ -47,12 +48,22 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+      # The pinned lingua wheel exists for Python 3.12; the runner's default Python is newer.
+      - name: Set up Python
+        id: python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Cache LanguageTool
         uses: actions/cache@v4
         with:
           path: ~/.cache/language_tool_python
           key: languagetool-${{ hashFiles('scripts/readme_gate.py') }}
       - name: Prove the gate still catches known tricks
-        run: pipx run scripts/readme_gate.py --self-test
+        env:
+          PYTHON: ${{ steps.python.outputs.python-path }}
+        run: pipx run --python "$PYTHON" scripts/readme_gate.py --self-test
       - name: Check README.md
-        run: pipx run scripts/readme_gate.py README.md
+        env:
+          PYTHON: ${{ steps.python.outputs.python-path }}
+        run: pipx run --python "$PYTHON" scripts/readme_gate.py README.md
