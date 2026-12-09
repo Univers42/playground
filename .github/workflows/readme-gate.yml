@@ -4,6 +4,7 @@ on:
   # pull_request_target runs the workflow, the gate and its policy from the base branch,
   # so a pull request cannot edit the checker that judges it.
   pull_request_target:
+    types: [opened, synchronize, reopened]
   push:
     branches:
       - main
@@ -20,6 +21,8 @@ jobs:
   gate:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      PIPX_DEFAULT_PYTHON: ${{ steps.python.outputs.python-path }}
     steps:
       - name: Check out the base branch
         uses: actions/checkout@v4
@@ -47,6 +50,12 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+      # The pinned lingua wheel exists for Python 3.12; the runner's default Python is newer.
+      - name: Set up Python
+        id: python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Cache LanguageTool
         uses: actions/cache@v4
         with:
