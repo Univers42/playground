@@ -1,0 +1,58 @@
+name: README quality gate
+
+on:
+  # pull_request_target runs the workflow, the gate and its policy from the base branch,
+  # so a pull request cannot edit the checker that judges it.
+  pull_request_target:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: readme-gate-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the base branch
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      # Only the bytes of README.md cross over from the proposal. Nothing from it is executed.
+      - name: Take README.md from the pull request, as data
+        if: github.event_name == 'pull_request_target'
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          git fetch --no-tags --depth=1 origin "refs/pull/${PR_NUMBER}/head"
+          mode="$(git ls-tree FETCH_HEAD README.md | cut -c1-6)"
+          if [ "$mode" != "100644" ]; then
+            echo "::error::README.md must exist as a regular file in the pull request"
+            exit 1
+          fi
+          git show FETCH_HEAD:README.md > README.md
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Cache LanguageTool
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/language_tool_python
+          key: languagetool-${{ hashFiles('scripts/readme_gate.py') }}
+      - name: Prove the gate still catches known tricks
+        run: pipx run scripts/readme_gate.py --self-test
+      - name: Check README.md
+        run: pipx run scripts/readme_gate.py README.md
