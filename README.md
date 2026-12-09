@@ -82,6 +82,8 @@ El poder napoleónico también se sostuvo mediante censura, vigilancia, ocupaci�
 
 La historia de Napoleón no es una marcha inevitable hacia la gloria. Sus reformas cambiaron leyes e instituciones, pero sus ambiciones impusieron un coste enorme a quienes vivieron bajo ocupación o fueron enviados a combatir.
 
+La retirada fue muy dura 🥶 para todos los soldados :cry: del ejército.
+
 ## El fin del Imperio {#el-fin-del-imperio}
 
 Tras la derrota de Leipzig en 1813, los ejércitos aliados invadieron Francia. Napoleón abdicó en abril de 1814 y fue exiliado a la isla de Elba. Escapó en febrero de 1815 y recuperó el poder durante los **Cien Días**, pero las potencias europeas volvieron a movilizarse.
