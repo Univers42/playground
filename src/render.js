@@ -12,6 +12,7 @@ export function renderArticle() {
     headingAnchors: true,
     footnotes: "section",
     codeFrames: true,
+    tabs: true,
     blockAttributes: true,
     styleBlocks: true,
     transform: [uniqueHeadingIds(), tableOfContents()],

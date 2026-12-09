@@ -62,7 +62,20 @@ En 1798 dirigió una expedición a Egipto. La victoria francesa en las Pirámide
 
 El Directorio, debilitado por problemas financieros, reveses militares y oposición política, dependía cada vez más del ejército. El **9 de noviembre de 1799** —18 de brumario en el calendario revolucionario[^calendario]— Napoleón participó en el golpe que lo derribó. La nueva constitución estableció el Consulado y lo nombró **primer cónsul**.
 
-En 1802 fue designado cónsul vitalicio. Dos años más tarde se coronó emperador de los franceses en Notre-Dame de París. Conservó instituciones nacidas de la Revolución, pero concentró la autoridad en el ejecutivo y restringió la prensa y la oposición.
+En cinco años pasó de general a emperador:
+
+:::steps
+1. **Noviembre de 1799 · Golpe de brumario**
+   El ejército respalda el derribo del Directorio.
+2. **Diciembre de 1799 · Primer cónsul**
+   La Constitución del año VIII le entrega el poder ejecutivo.
+3. **Agosto de 1802 · Cónsul vitalicio**
+   Un plebiscito prolonga su mandato de por vida.
+4. **Diciembre de 1804 · Emperador de los franceses**
+   Se corona en Notre-Dame de París ante el papa Pío VII.
+:::
+
+Conservó instituciones nacidas de la Revolución, pero concentró la autoridad en el ejecutivo y restringió la prensa y la oposición.
 
 ### Un imperio en expansión {#un-imperio-en-expansion}
 
@@ -104,7 +117,8 @@ El impacto de Napoleón no se mide solo en mapas y batallas. Su gobierno central
 > El **Código Civil de 1804**, conocido como Código napoleónico, unificó buena parte del derecho civil francés. Protegió la propiedad y afirmó la igualdad jurídica de los ciudadanos varones en varios ámbitos; también reforzó la autoridad del Estado y la subordinación legal de las mujeres dentro de la familia.
 :::
 :::column 3
-```text title="Code civil des Français · 1804" {1,3}
+:::tabs
+```text title="Code civil · 1804" {1,3}
 Art. 8.   Tout Français jouira des droits civils.
 
 Art. 544. La propriété est le droit de jouir et disposer
@@ -112,6 +126,15 @@ Art. 544. La propriété est le droit de jouir et disposer
           pourvu qu'on n'en fasse pas un usage prohibé
           par les lois ou par les règlements.
 ```
+```text title="Traducción" {1,3}
+Art. 8.   Todo francés gozará de los derechos civiles.
+
+Art. 544. La propiedad es el derecho de gozar y disponer
+          de las cosas de la manera más absoluta,
+          siempre que no se haga de ellas un uso prohibido
+          por las leyes o los reglamentos.
+```
+:::
 :::
 :::
 
@@ -226,5 +249,6 @@ El **18 de junio de 1815**, las fuerzas de Napoleón fueron derrotadas en Waterl
 .md-container-card[data-params]::before { color: var(--md-color-text); font-size: 1.2rem; }
 .md-container-timeline li > p > strong:first-child { font-size: 1.15rem; }
 .md-container-compare > .md-container-column > p:first-child strong { font-family: var(--md-font-heading); font-size: 1.35rem; font-weight: 500; }
-.md-code-title { color: var(--md-color-link); font-family: var(--md-font-heading); font-size: 1rem; font-style: italic; }
+.md-tabs > label { font-family: var(--md-font-heading); font-size: 1.05rem; font-style: italic; font-weight: 500; }
+.md-container-steps li > p > strong:first-child { font-size: 1.3rem; font-weight: 500; }
 ```
