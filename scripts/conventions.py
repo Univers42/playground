@@ -29,14 +29,17 @@ BRANCH = re.compile(r"(?:feature|bugfix|hotfix)/[a-z0-9]+(?:[.-][a-z0-9]+)*|rele
 CLOSES = re.compile(r"\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?) #\d+\b", re.IGNORECASE)
 PROBLEM = re.compile(r"^✖\s+(.+\[[\w-]+\])$", re.MULTILINE)
 EMPTY = ("[type-empty]", "[scope-empty]", "[subject-empty]")
-NO_HEADER = ("the first line must read 'type(scope): Description', for example "
+NO_HEADER = ("la primera línea debe tener la forma 'tipo(ámbito): Descripción', por ejemplo "
              "'docs(readme): Corrige la fecha de la batalla de Lodi' [header-format]")
 FIXES = {  # how to repair each kind of problem, printed once under the list
-    "branch": "rename it with git branch -m feature/<topic>; an open pull request cannot change branch, so open a new one",
-    "description": "edit the description of the pull request on GitHub; the check runs again by itself",
-    "title": "edit the title of the pull request on GitHub so that it reads like a commit message",
-    "commit": "reword it with git commit --amend (last commit) or git rebase -i <base> (older ones), "
-              "then git push --force-with-lease",
+    "rama": "una solicitud abierta no puede cambiar de rama. Crea en tu copia una rama feature/<tema> desde "
+            "develop (en el navegador: selector de ramas, escribe el nombre y elige develop como origen), "
+            "repite allí el cambio y abre una solicitud nueva; cierra la antigua",
+    "descripción": "edita la descripción de la solicitud en GitHub (… > Edit); la comprobación se repite sola",
+    "título": "edita el título de la solicitud en GitHub (botón Edit junto al título) para que se lea como un commit",
+    "commit": "en tu equipo: git commit --amend (el último) o git rebase -i <base> (los anteriores) y después "
+              "git push --force-with-lease. En el navegador no se puede reescribir un commit: crea una rama nueva "
+              "desde develop, repite el cambio escribiendo bien el mensaje en «Commit changes» y abre otra solicitud",
 }
 ACTIONS = os.environ.get("GITHUB_ACTIONS") == "true"
 
@@ -49,10 +52,10 @@ def branch_problems(head: str, base: str) -> list[str]:
     if (head, base) == ("main", "develop"):
         return []  # bring a release or a hotfix back into develop
     if not BRANCH.fullmatch(head):
-        return [f"'{head}' is not a gitflow branch name: use feature/<topic>, bugfix/<topic>, hotfix/<topic> "
-                "or release/<x.y.z>, in lowercase with hyphens"]
+        return [f"'{head}' no es un nombre de rama de gitflow: usa feature/<tema>, bugfix/<tema>, hotfix/<tema> "
+                "o release/<x.y.z>, en minúsculas, con guiones y sin tildes"]
     kind = head.partition("/")[0]
-    return [] if base == TARGET[kind] else [f"{kind}/ branches merge into {TARGET[kind]}, not into {base}"]
+    return [] if base == TARGET[kind] else [f"las ramas {kind}/ se fusionan en {TARGET[kind]}, no en {base}"]
 
 
 def needs_issue(head: str) -> bool:
@@ -101,27 +104,28 @@ def report(found: list[tuple[str, str]], clean: str) -> int:
         say(where, problem)
     for kind in dict.fromkeys(where.split()[0] for where, _ in found):
         if kind in FIXES:
-            print(f"  To fix the {kind}: {FIXES[kind]}")
-    print(f"{len(found)} problem(s). Rules: {RULES}" if found else clean)
+            print(f"  Para corregir {kind}: {FIXES[kind]}")
+    print(f"{len(found)} problema(s). Reglas: {RULES}" if found else clean)
     return 1 if found else 0
 
 
 def commit_problems(message: str) -> list[str]:
     problems = lint(message)
     if not problems and not hook_accepts(message):
-        problems.append("the repository commit-msg hook rejected this message")
+        problems.append("el hook commit-msg del repositorio rechaza este mensaje")
     return problems
 
 
 def check(base: str, head: str) -> int:
     head_ref, base_ref = os.environ["HEAD_REF"], os.environ["BASE_REF"]
-    found = [("branch", p) for p in branch_problems(head_ref, base_ref)]
+    found = [("rama", p) for p in branch_problems(head_ref, base_ref)]
     if needs_issue(head_ref) and not CLOSES.search(os.environ.get("PR_BODY") or ""):
-        found.append(("description", "say which issue this solves: write 'Closes #<number>' in the description"))
-    found += [("title", p) for p in lint(os.environ["PR_TITLE"])]
+        found.append(("descripción", "indica qué incidencia resuelves: escribe 'Closes #<número>' en la descripción, "
+                      "con el número que aparece en la URL de la incidencia"))
+    found += [("título", p) for p in lint(os.environ["PR_TITLE"])]
     for sha, message in commits(base, head):
         found += [(f"commit {sha}", p) for p in commit_problems(message)]
-    return report(found, "The pull request follows the conventions.")
+    return report(found, "La solicitud de cambios cumple las convenciones.")
 
 
 def local(head: str, revision: str) -> int:
@@ -131,24 +135,24 @@ def local(head: str, revision: str) -> int:
     refs = set(git("for-each-ref", "--format=%(refname:short)", "refs/remotes").split())
     remote = next((name for name in ("upstream", "origin") if f"{name}/{target}" in refs), None)
     if not remote:
-        raise CannotRun(f"there is no upstream/{target} to compare with. Run: git fetch upstream (if git says "
-                        "upstream does not exist: git remote add upstream https://github.com/Univers42/playground.git)")
+        raise CannotRun(f"no hay upstream/{target} con el que comparar. Ejecuta: git fetch upstream (si git dice que "
+                        "upstream no existe: git remote add upstream https://github.com/Univers42/playground.git)")
     if head in ("", "develop", "main"):
-        found = [(head or "HEAD", "work on a branch of your own: git switch -c feature/<topic> takes your changes along")]
+        found = [(head or "HEAD", "trabaja en una rama propia: git switch -c feature/<tema> se lleva tus cambios")]
     else:
-        found = [("branch", p) for p in branch_problems(head, target)]
+        found = [("rama", p) for p in branch_problems(head, target)]
     base = git("merge-base", f"{remote}/{target}", revision)
     mine = commits(base, revision, f"{remote}/main" if f"{remote}/main" in refs else base)
     found += [(f"commit {sha}", p) for sha, message in mine for p in commit_problems(message)]
-    return report(found, f"Branch {head} and its {len(mine)} new commit(s) follow the conventions. The title "
-                         "and 'Closes #<number>' are checked on the pull request.")
+    return report(found, f"La rama {head} y sus {len(mine)} commit(s) nuevos cumplen las convenciones. El título "
+                         "y 'Closes #<número>' se comprueban en la solicitud de cambios.")
 
 
 def pre_push() -> int:
     updates = [line.split() for line in sys.stdin]
     for _, _, destination, _ in updates:
         if destination in ("refs/heads/main", "refs/heads/develop"):
-            say("push", f"{destination} requires a pull request. Push your topic branch instead.")
+            say("push", f"{destination} solo cambia mediante una solicitud de cambios. Envía tu rama de trabajo.")
             return 1
     for _, revision, destination, _ in updates:
         if destination.startswith("refs/heads/") and revision.strip("0"):
