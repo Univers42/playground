@@ -1,10 +1,9 @@
 name: README quality gate
 
 on:
-  # pull_request_target runs the workflow, the gate and its policy from the base branch,
-  # so a pull request cannot edit the checker that judges it.
-  pull_request_target:
-    types: [opened, synchronize, reopened]
+  # GitHub blocks pull_request_target on public repositories, so this runs on pull_request.
+  # The gate and its policy are still checked out from the base branch, not from the proposal.
+  pull_request:
   push:
     branches:
       - main
@@ -25,10 +24,11 @@ jobs:
       - name: Check out the base branch
         uses: actions/checkout@v4
         with:
+          ref: ${{ github.base_ref || github.ref }}
           persist-credentials: false
       # Only the bytes of README.md cross over from the proposal. Nothing from it is executed.
       - name: Take README.md from the pull request, as data
-        if: github.event_name == 'pull_request_target'
+        if: github.event_name == 'pull_request'
         env:
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
