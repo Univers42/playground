@@ -21,16 +21,16 @@ step = printf '\n▶ %s\n' '$(1)'; $(2); case $$? in \
 .DEFAULT_GOAL := serve
 .PHONY: serve build check test docker clean help hooks need-node
 
-serve: build hooks ## Build the site and serve it on http://localhost:8000 (what plain `make` does)
+serve: build hooks ## Compila el sitio y lo sirve en http://localhost:8000 (opción predeterminada)
 	@$(call need,python3,serves the site,https://www.python.org/downloads/)
 	@echo "▶ Open http://localhost:$(PORT) in your browser. Ctrl+C stops the server; another port: make PORT=8001"
 	@python3 -m http.server $(PORT) --bind $(HOST) --directory dist
 
-build: need-node node_modules/vite/package.json vendor/markdown-engine ## Build dist/index.html from napoleon.omd
+build: need-node node_modules/vite/package.json vendor/markdown-engine ## Genera dist/index.html a partir de napoleon.omd
 	@[ "$$(git -C vendor/markdown-engine rev-parse HEAD 2>/dev/null)" = "$(ENGINE_REF)" ] || echo "⚠ vendor/markdown-engine is not at $(ENGINE_REF), the commit CI builds with"
 	@node scripts/build.mjs
 
-check: build hooks ## Run the checks of a pull request: build, README gate, branch name and commits
+check: build hooks ## Comprueba la compilación, el README, la rama y sus commits
 	@$(call need,java,runs LanguageTool for the README gate,Java 17 or later from https://adoptium.net)
 	@$(call need,python3.12,runs the README gate,Python 3.12 from https://www.python.org/downloads/)
 	@$(call need,pipx,runs the README gate,python3 -m pip install --user pipx)
@@ -39,7 +39,7 @@ check: build hooks ## Run the checks of a pull request: build, README gate, bran
 	$(call step,Branch and commits,python3 scripts/conventions.py --local); \
 	exit $$fail
 
-test: need-node ## Self-test the checks and the game, after changing scripts/
+test: need-node ## Ejecuta las autopruebas de los controles y del juego
 	@$(call need,java,runs LanguageTool for the README gate,Java 17 or later from https://adoptium.net)
 	@$(call need,python3.12,runs the README gate,Python 3.12 from https://www.python.org/downloads/)
 	@$(call need,pipx,runs the README gate,python3 -m pip install --user pipx)
@@ -49,7 +49,7 @@ test: need-node ## Self-test the checks and the game, after changing scripts/
 	$(call step,Game self-test,python3 scripts/game.py --self-test); \
 	exit $$fail
 
-docker: docker-serve ## The same commands in Docker, when a tool is missing: make docker, make docker-check
+docker: docker-serve ## Ejecuta las mismas tareas con Docker: make docker o make docker-check
 
 # make docker-<command> builds the image (cached after the first time) and runs make <command> inside it.
 docker-%:
@@ -58,16 +58,15 @@ docker-%:
 	docker run --rm --init $$([ -t 0 ] && echo -it) $(if $(filter serve,$*),-p 127.0.0.1:$(PORT):$(PORT)) \
 		$(IMAGE) make $* HOST=0.0.0.0 PORT=$(PORT)
 
-clean: ## Delete what make generated: dist/, node_modules/ and .vite/ (vendor/ is left alone)
+clean: ## Elimina dist/, node_modules/ y .vite/ y conserva vendor/
 	rm -rf dist node_modules .vite
 
-help: ## List these commands
+help: ## Muestra los comandos disponibles
 	@awk -F ':.*## ' '/^[a-z]+:.*## /{printf "  make %-7s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 
-# Commit messages are checked as you commit, by the same rules as CI (.githooks/commit-msg).
-hooks:
-	@[ "$$(git config core.hooksPath)" = .githooks ] || { git config core.hooksPath .githooks 2>/dev/null \
-		&& echo "✔ From now on, git checks each commit message as you write it (.githooks/commit-msg)"; } || true
+hooks: ## Activa en este clon las comprobaciones de commits y envíos
+	@git config --local core.hooksPath .githooks
+	@echo "✔ Git commit and push checks enabled"
 
 need-node:
 	@$(call need,node,builds the site,Node.js 22 from https://nodejs.org)

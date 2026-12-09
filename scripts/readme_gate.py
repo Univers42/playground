@@ -12,6 +12,7 @@
 
 Usage:  pipx run scripts/readme_gate.py [README.md] [--config .github/readme-gate.toml]
         pipx run scripts/readme_gate.py --self-test
+        pipx run scripts/readme_gate.py --article BASE ARTICLE   only the lines ARTICLE adds to BASE
 Exit:   0 clean, 1 findings, 2 the gate could not run (a failure, never a pass)
 Needs:  Java 17+ (LanguageTool) and Node.js (markdownlint, through npx).
 
@@ -29,6 +30,7 @@ The README is data: nothing in it can configure or silence a check. Policy lives
 from __future__ import annotations
 
 import argparse
+import difflib
 import html
 import json
 import os
@@ -250,6 +252,27 @@ def gate(text: str, cfg: dict, prose: Prose, profanity: Profanity) -> list[Findi
     return sorted(set(found))
 
 
+def gate_added(base: str, text: str, cfg: dict, profanity: Profanity) -> list[Finding]:
+    """An article: only the lines a proposal adds, and only what no reader should meet (vulgar words, emoji,
+    look-alike and invisible characters). Characters the article already uses stay allowed, so nobody
+    answers for text they did not write."""
+    old, lines = base.split("\n"), text.split("\n")
+    matcher = difflib.SequenceMatcher(None, old, lines, autojunk=False)
+    added = [(n + 1, lines[n]) for tag, _, _, start, end in matcher.get_opcodes()
+             if tag in ("replace", "insert") for n in range(start, end)]
+    allow = cfg["characters"]["allow"] + "".join(set(base) - {"\r", "\t"})
+    # The filter's false alarms on the article as it stands ("construyó" reads as a vulgar word) stay tolerated.
+    known = {word for line in old for word in profanity.words(line)}
+    found = []
+    for number, line in added:
+        found += [finding._replace(line=number) for finding in check_characters([line], allow)]
+        if bad := sorted((set(profanity.words(line)) | set(profanity.words(re.sub(r"[*_`~]", "", line)))) - known):
+            found.append(Finding(number, "profanity", "vulgar or blocked word: " + ", ".join(bad)))
+        if code := SHORTCODE.search(line):
+            found.append(Finding(number, "characters", f"emoji shortcode {code[0]} is not allowed"))
+    return sorted(set(found))
+
+
 def report(found: list[Finding], name: str) -> None:
     def escape(value: str) -> str:  # student text must never become a workflow command
         return value.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
@@ -311,8 +334,21 @@ def self_test(cfg: dict, prose: Prose, profanity: Profanity) -> int:
     quoted = [f.message for f in prose.check(Block(1, "\U0001f600 Un texto con un errror dentro."))]
     if not any("«errror»" in message for message in quoted):
         failures.append(f"findings after an emoji quote the wrong text: {quoted}")
-    print("\n".join(failures) or f"self-test: {len(expected) + 3} checks passed")
+    failures += self_test_article(cfg, profanity)
+    print("\n".join(failures) or f"self-test: {len(expected) + 4} checks passed")
     return 1 if failures else 0
+
+
+def self_test_article(cfg: dict, profanity: Profanity) -> list[str]:
+    base = "Napoleón cruzó los Alpes ↓\n**Lo que construyó**\n"
+    tricks = [line for check, line in TRICKS if check in ("profanity", "characters")]
+    text = base.replace("construyó", "construyó y perdió") + "\n".join(tricks) + "\n" + CLEAN + " ↓\n"
+    found = gate_added(base, text, cfg, profanity)
+    flagged = {f.line for f in found}
+    missed = [line for n, line in enumerate(tricks, 3) if n not in flagged]
+    wrong = [f for f in found if f.line in (1, 2, 3 + len(tricks))]
+    return ([f"article: an added line slipped through: {line!r}" for line in missed]
+            + [f"article: a line the proposal did not add, or a clean one, was flagged: {f}" for f in wrong])
 
 
 def main() -> int:
@@ -320,12 +356,18 @@ def main() -> int:
     parser.add_argument("readme", nargs="?", default="README.md")
     parser.add_argument("--config", default=str(ROOT / ".github/readme-gate.toml"))
     parser.add_argument("--self-test", action="store_true", help="prove the gate catches known tricks")
+    parser.add_argument("--article", metavar="BASE", help="judge only the lines the file adds to BASE")
     args = parser.parse_args()
     try:
         cfg = tomllib.loads(Path(args.config).read_text(encoding="utf-8"))
         path = Path(args.readme)
         if not args.self_test and (path.is_symlink() or not path.is_file() or path.stat().st_size > MAX_BYTES):
             raise GateError(f"{path} must be a regular file of at most {MAX_BYTES} bytes")
+        if args.article:  # no LanguageTool: an article's names and dates would drown the real findings
+            base = Path(args.article).read_text(encoding="utf-8")
+            found = gate_added(base, path.read_text(encoding="utf-8"), cfg, Profanity(cfg["profanity"]))
+            report(found, args.readme)
+            return 1 if found else 0
         prose = Prose(cfg)
         try:
             profanity = Profanity(cfg["profanity"])

@@ -16,7 +16,7 @@ Mantén los cambios centrados en el tema y distingue los hechos establecidos de 
 4. Revisa las fechas, los nombres, los enlaces, la ortografía y las afirmaciones factuales que hayas modificado.
 5. Abre una solicitud de cambios (pull request) hacia `develop` que explique qué cambiaste y por qué, y que enlace el issue con `Closes #<número>`. Incluye las fuentes de las correcciones o aportaciones factuales.
 
-Cada solicitud de cambios pasa por un control automático de calidad de `README.md`. El control comprueba la estructura del Markdown, la ortografía y la gramática, que todo el texto esté en español, que no haya palabras vulgares ni coloquiales, y que no haya contenido oculto (HTML, comentarios, caracteres invisibles o emojis). El archivo no puede desactivar ninguna comprobación, y las reglas se leen siempre de la rama de destino, nunca de tu propuesta.
+Cada solicitud de cambios pasa por un control automático de calidad de `README.md`. El control comprueba la estructura del Markdown, la ortografía y la gramática, que todo el texto esté en español, que no haya palabras vulgares ni coloquiales, y que no haya contenido oculto (HTML, comentarios, caracteres invisibles o emojis). El archivo no puede desactivar ninguna comprobación, y las reglas se leen siempre de la rama de destino, nunca de tu propuesta. En `napoleon.omd`, el mismo control revisa solo las líneas que añades: no admite palabras vulgares, emojis ni caracteres invisibles o de otros alfabetos.
 
 Antes de enviar tu propuesta, pasa en tu equipo las mismas comprobaciones que la integración continua. Cada error llega con la forma de corregirlo:
 
@@ -62,11 +62,7 @@ tipo(ámbito): Descripción que empieza en mayúscula y no termina en punto
 
 Ejemplo: `docs(readme): Corrige la fecha de la batalla de Lodi`.
 
-La primera vez que ejecutas `make`, activa en tu clon el hook que revisa cada mensaje al hacer commit. Es el `commit-msg` de [Univers42/scripts](https://github.com/Univers42/scripts). Sin `make`, actívalo así:
-
-```sh
-git config core.hooksPath .githooks
-```
+Activa los hooks en cada clon con `make hooks`. Comprueba que `git config --get core.hooksPath` muestre `.githooks`. El hook `commit-msg` revisa el mensaje al crear el commit. El hook `pre-push` bloquea los envíos a `main` y `develop` y comprueba el nombre de la rama de destino y los commits que aportaría su pull request. Necesita Python 3, Node.js y acceso a commitlint mediante `npx`. Usa `git fetch upstream` (u `origin` en un clon directo) para actualizar las referencias de comparación.
 
 En cada pull request, la comprobación `conventions` aplica las mismas reglas con [commitlint](https://commitlint.js.org/) al título y a cada commit, revisa el nombre y el destino de la rama, y pide que la descripción enlace el issue que resuelve. Si un commit no cumple, corrígelo con `git commit --amend` (o `git rebase -i` para los anteriores) y vuelve a enviar tu rama con `git push --force-with-lease`. Reescribir tu propia rama está permitido; reescribir `develop` o `main`, no.
 
@@ -85,3 +81,11 @@ Los organizadores no juegan, y cada acción cuenta solo hasta un tope, así que 
 ## Condiciones para contribuir
 
 Al enviar una contribución, confirmas que la has creado tú o que tienes permiso para enviarla. Las contribuciones están sujetas a la [LICENCIA](./LICENSE) del repositorio; el envío no transfiere los derechos de autor ni concede derechos distintos de los establecidos en ella.
+
+## Revisión antes de la fusión
+
+Abre el issue con el formulario que corresponda. Para corregir un dato histórico, cita el pasaje de la obra y la fuente que lo contradice. Para un fallo del marcador o de la página, incluye los pasos que permiten reproducirlo. En la pull request describe la comprobación que hiciste y su resultado.
+
+Tanto `main` como `develop` exigen dos aprobaciones, todas las conversaciones resueltas y las comprobaciones `gate`, `conventions` y `build` en verde con la rama al día. Una actualización del cambio invalida las aprobaciones anteriores. Alguien distinto de quien hizo el último envío debe aprobarlo. Los cambios en los controles de CI, los hooks, los scripts y las herramientas de construcción requieren también la aprobación de una persona indicada en `.github/CODEOWNERS`.
+
+El job `build` comprueba la sintaxis de los workflows con actionlint y ejecuta la autoprueba del marcador antes de construir la página. Las acciones de GitHub se fijan a un commit completo para que una etiqueta que cambie no altere el código que ejecuta CI.

@@ -12,13 +12,42 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  referencias:
+    if: github.event_name == 'pull_request'
+    uses: ./.github/workflows/referencias.yml
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: read
+    with:
+      validar: true
+
   conventions:
+    needs: referencias
+    if: always() && !cancelled()
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - name: Comprobar la incidencia del ejercicio
+        env:
+          RESULTADO: ${{ needs.referencias.result }}
+          PROBLEMA: ${{ needs.referencias.outputs.problema }}
+          AVISOS: ${{ needs.referencias.outputs.avisos }}
+        run: |
+          printf '%s\n' "$AVISOS" | while IFS= read -r aviso; do
+            [ -z "$aviso" ] || echo "::warning title=Taller::$aviso"
+          done
+          if [ "$RESULTADO" != success ]; then
+            echo "::error::No se pudo consultar GitHub. Reintenta la comprobación."
+            exit 1
+          fi
+          if [ -n "$PROBLEMA" ]; then
+            echo "::error::$PROBLEMA"
+            exit 1
+          fi
       # The rules come from the default branch, never from the proposal they judge.
       - name: Check out the rules
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: ${{ github.event.repository.default_branch }}
           fetch-depth: 0
@@ -26,9 +55,12 @@ jobs:
       - name: Take the pull request's commits, as data
         env:
           PR_NUMBER: ${{ github.event.pull_request.number }}
-        run: git fetch --no-tags origin "refs/pull/${PR_NUMBER}/head"
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git fetch --no-tags origin "refs/pull/${PR_NUMBER}/head"
+          test "$(git rev-parse FETCH_HEAD)" = "$PR_HEAD"
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
       - name: Self-test

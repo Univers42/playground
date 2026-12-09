@@ -16,7 +16,7 @@
 #  Sourced by all hooks via:  . "$(dirname "$0")/log_hook.sh"
 # ─────────────────────────────────────────────────────────
 
-LOG_DIR=".git/hook-logs"
+LOG_DIR=$(git rev-parse --git-path hook-logs)
 mkdir -p "$LOG_DIR" 2>/dev/null || true
 
 # ANSI color codes
