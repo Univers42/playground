@@ -21,8 +21,6 @@ jobs:
   gate:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    env:
-      PIPX_DEFAULT_PYTHON: ${{ steps.python.outputs.python-path }}
     steps:
       - name: Check out the base branch
         uses: actions/checkout@v4
@@ -62,6 +60,10 @@ jobs:
           path: ~/.cache/language_tool_python
           key: languagetool-${{ hashFiles('scripts/readme_gate.py') }}
       - name: Prove the gate still catches known tricks
+        env:
+          PIPX_DEFAULT_PYTHON: ${{ steps.python.outputs.python-path }}
         run: pipx run scripts/readme_gate.py --self-test
       - name: Check README.md
+        env:
+          PIPX_DEFAULT_PYTHON: ${{ steps.python.outputs.python-path }}
         run: pipx run scripts/readme_gate.py README.md
