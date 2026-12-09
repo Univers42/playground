@@ -1,0 +1,21 @@
+// Markdown rules for README.md, run by scripts/readme_gate.py.
+{
+  "config": {
+    "default": true,
+    // Prose is written one paragraph per line.
+    "MD013": false,
+    // Replaced by the gate's own title check: MD025 stops working when a kicker precedes the title.
+    "MD025": false,
+    // Replaced by the gate's own check, which also rejects HTML comments.
+    "MD033": false,
+    // The article opens with a kicker line above the title.
+    "MD041": { "allow_preamble": true },
+    // "[//]: # (text)" is a hidden comment, not an accepted idiom.
+    "MD053": { "ignored_definitions": [] },
+    // Spacing of table delimiter rows is cosmetic.
+    "MD060": false
+  },
+  // The README cannot switch rules off with <!-- markdownlint-disable --> comments.
+  "noInlineConfig": true,
+  "noProgress": true
+}

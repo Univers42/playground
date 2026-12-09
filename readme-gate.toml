@@ -1,0 +1,49 @@
+# Policy of the README quality gate (scripts/readme_gate.py).
+# CI reads this file from the base branch, so a pull request cannot relax it for itself.
+
+language = "es"   # document language (LanguageTool and ISO 639-1 code)
+min_words = 150   # an emptied README is not a clean README
+
+[characters]
+# Allowed beyond U+0000-U+017F (Latin letters with accents, plain punctuation).
+# Emoji, look-alike letters from other alphabets and invisible characters stay out.
+allow = "–—‘’“”…"
+
+[foreign]
+# LanguageTool's Spanish speller accepts runs of English words on purpose, so English is
+# detected sentence by sentence. Other languages already fail the spelling check; adding
+# them here gives a clearer message but more false alarms on short sentences.
+# Measured on 1 600 Spanish sentences: 40/40 short English sentences caught at 0.6.
+languages = ["en"]
+min_words = 3
+confidence = 0.6
+
+[languagetool]
+# Rule ids to switch off. Give the reason for each one.
+disabled_rules = []
+
+[vocabulary]
+# Correct names, foreign terms and titles the dictionary does not know. Case-sensitive.
+# Findings inside these are dropped, and they are ignored when detecting the language.
+words = [
+  "Andrew Roberts", "Arcole", "Encyclopaedia Britannica", "Gebhard Leberecht von Blücher",
+  "Les Invalides", "Lodi", "Napoleon.org", "Napoleon: A Life", "Napoleon: The Path to Power",
+  "Philip Dwyer", "Rivoli", "Saint-Domingue", "lycées", "mar. 1815", "École Militaire",
+]
+
+[profanity]
+languages = ["spanish", "english", "french"]
+# Ordinary Spanish words that the bundled lists flag (measured on Spanish history texts).
+allow = [
+  "anal", "asesinato", "asno", "bs", "con", "concha", "cono", "drogas", "heroina", "infierno",
+  "maciza", "martillo", "nazi", "negro", "orina", "peter", "prostituta", "racista", "rape",
+  "sexo", "trio",
+]
+# Added to the bundled lists: vulgar words they miss, and slang that is not professional.
+# Singular forms are enough for nouns; list verb forms one by one.
+block = [
+  "cabronazo", "capullo", "carajo", "cojon", "cojones", "gilipollez", "hostia", "joda", "jodan",
+  "jodas", "joder", "jodida", "jodido", "jodo", "mamon", "pendejo", "polla", "putada", "puto",
+  "zorra",
+  "guay", "mogollon", "mola", "molan",
+]

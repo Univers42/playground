@@ -15,7 +15,15 @@ Mantén los cambios centrados en el tema y distingue los hechos establecidos de 
 3. Revisa las fechas, los nombres, los enlaces, la ortografía y las afirmaciones factuales que hayas modificado.
 4. Abre una solicitud de cambios (pull request) que explique qué cambiaste y por qué. Incluye las fuentes de las correcciones o aportaciones factuales.
 
-Este repositorio solo contiene contenido y no tiene procesos de compilación ni pruebas automatizadas. Revisa el Markdown tal como se muestra y comprueba los enlaces que añadas.
+Cada solicitud de cambios pasa por un control automático de calidad de `README.md`. El control comprueba la estructura del Markdown, la ortografía y la gramática, que todo el texto esté en español, que no haya palabras vulgares ni coloquiales, y que no haya contenido oculto (HTML, comentarios, caracteres invisibles o emojis). El archivo no puede desactivar ninguna comprobación, y las reglas se leen siempre de la rama `main`.
+
+Para ejecutarlo antes de enviar tu propuesta necesitas Java 17 o posterior, Node.js y `pipx`:
+
+```sh
+pipx run scripts/readme_gate.py
+```
+
+Si un nombre propio o un título correcto aparece como error ortográfico, pide que se añada a `vocabulary` en `readme-gate.toml`. El control no entiende el sentido de las frases: revisa también que lo que escribes sea cierto y comprueba los enlaces que añadas.
 
 ## Condiciones para contribuir
 
