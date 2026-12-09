@@ -1,3 +1,9 @@
+---
+title: Napoleón Bonaparte: vida, imperio y legado
+description: Una introducción a la vida, el imperio y el legado de Napoleón Bonaparte.
+image: img/napoleon-alpes.jpg
+---
+
 :::hero
 :::column 3
 *Historia · Europa · 1769–1821*
@@ -171,6 +177,21 @@ Los departamentos y las fronteras redibujadas reorganizaron el mapa administrati
 
 El poder napoleónico también se sostuvo mediante censura, vigilancia, ocupación y guerra. La campaña de España se convirtió en un conflicto prolongado; la invasión de Rusia en 1812 terminó con la destrucción de gran parte del ejército, debilitado por el hambre, las enfermedades, el frío y el colapso de los suministros.
 
+:::stats {.somber}
+:::stat
+**≈600 000**
+soldados cruzaron el Niemen hacia Rusia en junio de 1812
+:::
+:::stat
+**<100 000**
+volvieron a cruzarlo en diciembre
+:::
+:::stat
+**3,5–6 M**
+muertos estimados en las guerras napoleónicas, entre militares y civiles
+:::
+:::
+
 > [!WARNING] Esclavitud y dominio colonial
 > En 1794, la Francia revolucionaria había abolido la esclavitud en sus colonias. En **1802**, el gobierno de Napoleón la restableció allí donde pudo imponer la medida. Su intento de recuperar el control de Saint-Domingue fracasó tras una revolución; Haití declaró su independencia en 1804.
 
@@ -271,6 +292,8 @@ Los británicos lo enviaron a Santa Elena, una isla aislada del Atlántico sur. 
 .md-container-compare > .md-container-column > p:first-child strong { font-family: var(--md-font-heading); font-size: 1.35rem; font-weight: 500; }
 h2.somber::before { color: var(--md-color-danger); }
 .markdown-body > h2.somber { border-bottom-color: color-mix(in srgb, var(--md-color-danger) 45%, transparent); }
+.md-container-stats.somber { border-top: 3px solid var(--md-color-danger); }
+.md-container-stats.somber strong { color: var(--md-color-danger); }
 .md-container-card.won { border-top: 3px solid var(--md-color-tip); }
 .md-container-card.mixed { border-top: 3px solid var(--md-color-warning); }
 .md-container-card.lost { border-top: 3px solid var(--md-color-danger); }
