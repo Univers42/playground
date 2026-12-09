@@ -65,8 +65,10 @@ def lint(message: str) -> list[str]:
 
 
 def commits(base: str, head: str) -> list[tuple[str, str]]:
-    log = subprocess.run(["git", "log", "--no-merges", "--reverse", "--format=%h%x00%B%x1e", f"{base}..{head}"],
-                         capture_output=True, text=True, check=False)
+    """The commits to judge. Those already in main are published and cannot be rewritten, so a back-merge
+    of main into develop never judges them again."""
+    log = subprocess.run(["git", "log", "--no-merges", "--reverse", "--format=%h%x00%B%x1e", f"{base}..{head}",
+                          "^origin/main"], capture_output=True, text=True, check=False)
     if log.returncode:
         raise CannotRun(f"git log failed: {log.stderr.strip()}")
     return [tuple(record.strip("\n").split("\x00", 1)) for record in log.stdout.split("\x1e") if record.strip()]
@@ -131,6 +133,8 @@ def self_test() -> int:
     for head, ok in (("patch-1", True), ("bugfix/enlace-roto", True), ("release/1.2.0", False), ("main", False)):
         if needs_issue(head) != ok:
             failures.append(f"branch {head}: expected the issue link to be {'required' if ok else 'optional'}")
+    if commits("origin/main~1", "origin/main"):
+        failures.append("a commit already in main must not be judged again")
     if lint("update") != [NO_HEADER]:
         failures.append("a message without 'type(scope):' must get exactly one problem, the header format")
     for message, ok in messages.items():
@@ -139,7 +143,7 @@ def self_test() -> int:
                      for tool, accepted in verdicts.items() if accepted != ok]
     for failure in failures:
         print(f"::error title=Conventions (self-test)::{escape(failure)}")
-    checks = len(branches) + 4 + 4 + 1 + 2 * len(messages)
+    checks = len(branches) + 4 + 4 + 1 + 1 + 2 * len(messages)
     print(f"self-test: {checks - len(failures)}/{checks} checks passed")
     return 2 if failures else 0
 
