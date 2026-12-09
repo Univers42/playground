@@ -2,7 +2,7 @@
 """Check a pull request against the contribution conventions.
 
 - The branch has a gitflow name and targets the right branch.
-- A feature, bugfix or hotfix pull request links the issue it solves ("Closes #12").
+- Every pull request but a release or a back-merge links the issue it solves ("Closes #12").
 - The title and every commit follow commitlint.config.mjs.
 
 Usage:  conventions.py BASE HEAD     pull request data in HEAD_REF, BASE_REF, PR_TITLE, PR_BODY
@@ -27,6 +27,9 @@ TARGET = {"feature": "develop", "bugfix": "develop", "hotfix": "main", "release"
 BRANCH = re.compile(r"(?:feature|bugfix|hotfix)/[a-z0-9]+(?:[.-][a-z0-9]+)*|release/\d+\.\d+\.\d+")
 CLOSES = re.compile(r"\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?) #\d+\b", re.IGNORECASE)
 PROBLEM = re.compile(r"^✖\s+(.+\[[\w-]+\])$", re.MULTILINE)
+EMPTY = ("[type-empty]", "[scope-empty]", "[subject-empty]")
+NO_HEADER = ("the first line must read 'type(scope): Description', for example "
+             "'docs(readme): Corrige la fecha de la batalla de Lodi' [header-format]")
 
 
 class CannotRun(Exception):
@@ -44,7 +47,8 @@ def branch_problems(head: str, base: str) -> list[str]:
 
 
 def needs_issue(head: str) -> bool:
-    return head.partition("/")[0] in ("feature", "bugfix", "hotfix")
+    """Every pull request names its issue, except releases and back-merges, which only move work along."""
+    return head != "main" and not head.startswith("release/")
 
 
 def lint(message: str) -> list[str]:
@@ -55,6 +59,8 @@ def lint(message: str) -> list[str]:
     problems = PROBLEM.findall(run.stdout)
     if run.returncode and not problems:
         raise CannotRun(f"commitlint failed without a verdict: {(run.stderr or run.stdout).strip()[-300:]}")
+    if any(p.endswith(EMPTY[0]) for p in problems):  # no "type(scope):" at all: one message, not three
+        problems = [NO_HEADER, *(p for p in problems if not p.endswith(EMPTY))]
     return problems
 
 
@@ -122,13 +128,18 @@ def self_test() -> int:
     for text, ok in (("Closes #12", True), ("fixes #3 and more", True), ("Issue 12", False), ("closes#12", False)):
         if bool(CLOSES.search(text)) != ok:
             failures.append(f"issue link {text!r}: expected {'found' if ok else 'missing'}")
+    for head, ok in (("patch-1", True), ("bugfix/enlace-roto", True), ("release/1.2.0", False), ("main", False)):
+        if needs_issue(head) != ok:
+            failures.append(f"branch {head}: expected the issue link to be {'required' if ok else 'optional'}")
+    if lint("update") != [NO_HEADER]:
+        failures.append("a message without 'type(scope):' must get exactly one problem, the header format")
     for message, ok in messages.items():
         verdicts = {"commitlint": not lint(message), "hook": hook_accepts(message)}
         failures += [f"{tool} {'rejects' if ok else 'accepts'} {message.splitlines()[0]!r}"
                      for tool, accepted in verdicts.items() if accepted != ok]
     for failure in failures:
         print(f"::error title=Conventions (self-test)::{escape(failure)}")
-    checks = len(branches) + 4 + 2 * len(messages)
+    checks = len(branches) + 4 + 4 + 1 + 2 * len(messages)
     print(f"self-test: {checks - len(failures)}/{checks} checks passed")
     return 2 if failures else 0
 
