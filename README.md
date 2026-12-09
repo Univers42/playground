@@ -132,7 +132,7 @@ La importancia histórica de Napoleón reside precisamente en esa tensión. Su l
 | [color=#0EA5E9]**1821**[/color] | Muere exiliado en Santa Elena bajo supervisión británica. |
 | [color=#0EA5E9]**1840**[/color] | Sus restos son trasladados a París y enterrados en Les Invalides. |
 
-# Para seguir explorando {#para-seguir-explorando}
+## Para seguir explorando {#para-seguir-explorando}
 
 > [!FAQ] ¿Qué conviene recordar?
 > Napoleón fue, a la vez, un reformador institucional y un gobernante autoritario. Comprender su época exige mirar tanto las leyes que perduraron como las guerras y políticas coloniales que causaron sufrimiento.
