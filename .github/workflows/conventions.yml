@@ -12,10 +12,35 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  referencias:
+    if: github.event_name == 'pull_request'
+    uses: ./.github/workflows/referencias.yml
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: read
+    with:
+      validar: true
+
   conventions:
+    needs: referencias
+    if: always() && !cancelled()
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - name: Comprobar la incidencia del ejercicio
+        env:
+          RESULTADO: ${{ needs.referencias.result }}
+          PROBLEMA: ${{ needs.referencias.outputs.problema }}
+        run: |
+          if [ "$RESULTADO" != success ]; then
+            echo "::error::No se pudo consultar GitHub. Reintenta la comprobación."
+            exit 1
+          fi
+          if [ -n "$PROBLEMA" ]; then
+            echo "::error::$PROBLEMA"
+            exit 1
+          fi
       # The rules come from the default branch, never from the proposal they judge.
       - name: Check out the rules
         uses: actions/checkout@v4

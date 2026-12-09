@@ -1,0 +1,109 @@
+name: Referencias del taller
+
+on:
+  workflow_call:
+    inputs:
+      validar:
+        type: boolean
+        default: false
+    outputs:
+      numeros:
+        value: ${{ jobs.leer.outputs.numeros }}
+      problema:
+        value: ${{ jobs.leer.outputs.problema }}
+
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+
+jobs:
+  leer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      numeros: ${{ steps.enlaces.outputs.numeros }}
+      problema: ${{ steps.enlaces.outputs.problema }}
+    steps:
+      # No se descarga ni se ejecuta código de la propuesta con este token.
+      - id: enlaces
+        name: Leer las referencias visibles de la descripción
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VALIDAR: ${{ inputs.validar }}
+        shell: python
+        run: |
+          import json, os, re, subprocess
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          class Texto(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.partes = []
+                  self.oculto = 0
+
+              def handle_starttag(self, tag, attrs):
+                  if tag in ("pre", "code", "script", "style"):
+                      self.oculto += 1
+                      self.partes.append("\n")
+                  if tag in ("p", "li", "br", "div", "td", "blockquote"):
+                      self.partes.append("\n")
+
+              def handle_endtag(self, tag):
+                  if tag in ("pre", "code", "script", "style"):
+                      self.oculto = max(0, self.oculto - 1)
+                  if tag in ("p", "li", "div", "td", "blockquote"):
+                      self.partes.append("\n")
+
+              def handle_data(self, data):
+                  if not self.oculto:
+                      self.partes.append(data)
+
+          pr = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())["pull_request"]
+          repo = os.environ["GITHUB_REPOSITORY"]
+          numeros = []
+          problema = ""
+          def api(*args):
+              return subprocess.run(["gh", "api", *args], capture_output=True, text=True, timeout=25)
+
+          def referencias():
+              respuesta = api("-H", "Accept: application/vnd.github.full+json",
+                              f"repos/{repo}/pulls/{pr['number']}")
+              respuesta.check_returncode()
+              datos = json.loads(respuesta.stdout)
+              if (datos["body"] or "") != (pr.get("body") or ""):
+                  raise ValueError("La descripción ha cambiado")
+              lector = Texto()
+              lector.feed(datos["body_html"] or "")
+              return list(dict.fromkeys(re.findall(
+                  r"\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)[ \t]+#([0-9]+)\b",
+                  "".join(lector.partes), re.I)))
+
+          def comprobar(numeros):
+              avisos = []
+              for n in numeros:
+                  respuesta = api(f"repos/{repo}/issues/{n}")
+                  if respuesta.returncode:
+                      if "(HTTP 404)" not in respuesta.stderr:
+                          respuesta.check_returncode()
+                      avisos.append(f"La incidencia #{n} no existe en {repo}.")
+                  elif "pull_request" in json.loads(respuesta.stdout):
+                      avisos.append(f"El número #{n} corresponde a una solicitud de cambios.")
+                  else:
+                      return ""
+              return (" ".join(avisos[:3]) + " Abre la incidencia del ejercicio y escribe Closes # seguido "
+                      "de su número en la descripción, fuera de comentarios y bloques de código.").strip()
+
+          try:
+              numeros = referencias()
+              rama = pr["head"]["ref"]
+              retorno = (rama == "main" and pr["base"]["ref"] == "develop"
+                         and pr["head"]["repo"]["full_name"] == repo)
+              if os.environ["VALIDAR"] == "true" and not retorno and not rama.startswith("release/"):
+                  problema = comprobar(numeros)
+          except (ValueError, KeyError, OSError, subprocess.SubprocessError):
+              problema = "No se pudo consultar la descripción o las incidencias en GitHub. Reintenta la comprobación."
+          with open(os.environ["GITHUB_OUTPUT"], "a") as salida:
+              print("numeros=" + " ".join(n for n in numeros if n in {"63", "69", "70"}), file=salida)
+              print("problema=" + problema, file=salida)

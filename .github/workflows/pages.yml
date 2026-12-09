@@ -6,6 +6,7 @@ on:
       - main
   # Pull requests only build the site, so a change that breaks it is caught before the merge.
   pull_request:
+    types: [opened, synchronize, reopened, edited]
   workflow_dispatch:
 
 permissions:
@@ -16,7 +17,17 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  referencias:
+    if: github.event_name == 'pull_request'
+    uses: ./.github/workflows/referencias.yml
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: read
+
   build:
+    needs: referencias
+    if: always() && !cancelled()
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -24,12 +35,16 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
       - name: Download markdown engine
         uses: actions/checkout@v4
         with:
           repository: Univers42/markdown-engine
           ref: e2545f7071bf2b0ba71ce956dd0083ba16059fec
           path: vendor/markdown-engine
+          persist-credentials: false
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -42,6 +57,15 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Build static site
         run: node scripts/build.mjs
+      - name: Orientación para el ejercicio
+        if: github.event_name == 'pull_request' && needs.referencias.outputs.numeros != ''
+        continue-on-error: true
+        env:
+          EJERCICIOS: ${{ needs.referencias.outputs.numeros }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git show "$BASE:napoleon.omd" > "$RUNNER_TEMP/articulo-base.omd"
+          python3 scripts/orientacion.py "$RUNNER_TEMP/articulo-base.omd" >> "$GITHUB_STEP_SUMMARY"
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
@@ -49,7 +73,8 @@ jobs:
           path: dist
 
   deploy:
-    if: github.event_name != 'pull_request'
+    # always(): on a push, referencias is skipped, and GitHub would skip every job further down the chain.
+    if: always() && github.event_name != 'pull_request' && needs.build.result == 'success'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
