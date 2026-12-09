@@ -106,6 +106,13 @@ def report(found: list[tuple[str, str]], clean: str) -> int:
     return 1 if found else 0
 
 
+def commit_problems(message: str) -> list[str]:
+    problems = lint(message)
+    if not problems and not hook_accepts(message):
+        problems.append("the repository commit-msg hook rejected this message")
+    return problems
+
+
 def check(base: str, head: str) -> int:
     head_ref, base_ref = os.environ["HEAD_REF"], os.environ["BASE_REF"]
     found = [("branch", p) for p in branch_problems(head_ref, base_ref)]
@@ -113,14 +120,13 @@ def check(base: str, head: str) -> int:
         found.append(("description", "say which issue this solves: write 'Closes #<number>' in the description"))
     found += [("title", p) for p in lint(os.environ["PR_TITLE"])]
     for sha, message in commits(base, head):
-        found += [(f"commit {sha}", p) for p in lint(message)]
+        found += [(f"commit {sha}", p) for p in commit_problems(message)]
     return report(found, "The pull request follows the conventions.")
 
 
-def local() -> int:
+def local(head: str, revision: str) -> int:
     """Before a push: the branch name and the commits a pull request would bring. Its title and its
     'Closes #<number>' do not exist yet; CI checks them on the pull request."""
-    head = git("branch", "--show-current")
     target = TARGET.get(head.partition("/")[0], "develop")
     refs = set(git("for-each-ref", "--format=%(refname:short)", "refs/remotes").split())
     remote = next((name for name in ("upstream", "origin") if f"{name}/{target}" in refs), None)
@@ -131,11 +137,25 @@ def local() -> int:
         found = [(head or "HEAD", "work on a branch of your own: git switch -c feature/<topic> takes your changes along")]
     else:
         found = [("branch", p) for p in branch_problems(head, target)]
-    base = git("merge-base", f"{remote}/{target}", "HEAD")
-    mine = commits(base, "HEAD", f"{remote}/main" if f"{remote}/main" in refs else base)
-    found += [(f"commit {sha}", p) for sha, message in mine for p in lint(message)]
+    base = git("merge-base", f"{remote}/{target}", revision)
+    mine = commits(base, revision, f"{remote}/main" if f"{remote}/main" in refs else base)
+    found += [(f"commit {sha}", p) for sha, message in mine for p in commit_problems(message)]
     return report(found, f"Branch {head} and its {len(mine)} new commit(s) follow the conventions. The title "
                          "and 'Closes #<number>' are checked on the pull request.")
+
+
+def pre_push() -> int:
+    updates = [line.split() for line in sys.stdin]
+    for _, _, destination, _ in updates:
+        if destination in ("refs/heads/main", "refs/heads/develop"):
+            say("push", f"{destination} requires a pull request. Push your topic branch instead.")
+            return 1
+    for _, revision, destination, _ in updates:
+        if destination.startswith("refs/heads/") and revision.strip("0"):
+            status = local(destination[len("refs/heads/"):], revision)
+            if status:
+                return status
+    return 0
 
 
 def hook_accepts(message: str) -> bool:
@@ -199,7 +219,9 @@ def main(argv: list[str]) -> int:
         if argv == ["--self-test"]:
             return self_test()
         if argv == ["--local"]:
-            return local()
+            return local(git("branch", "--show-current"), "HEAD")
+        if argv == ["--pre-push"]:
+            return pre_push()
         if len(argv) == 2:
             return check(*argv)
         print(__doc__, file=sys.stderr)

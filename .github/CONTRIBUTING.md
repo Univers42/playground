@@ -62,11 +62,7 @@ tipo(ámbito): Descripción que empieza en mayúscula y no termina en punto
 
 Ejemplo: `docs(readme): Corrige la fecha de la batalla de Lodi`.
 
-La primera vez que ejecutas `make`, activa en tu clon el hook que revisa cada mensaje al hacer commit. Es el `commit-msg` de [Univers42/scripts](https://github.com/Univers42/scripts). Sin `make`, actívalo así:
-
-```sh
-git config core.hooksPath .githooks
-```
+Activa los hooks en cada clon con `make hooks`. Comprueba que `git config --get core.hooksPath` muestre `.githooks`. El hook `commit-msg` revisa el mensaje al crear el commit. El hook `pre-push` bloquea los envíos a `main` y `develop` y comprueba el nombre de la rama de destino y los commits que aportaría su pull request. Necesita Python 3, Node.js y acceso a commitlint mediante `npx`. Usa `git fetch upstream` (u `origin` en un clon directo) para actualizar las referencias de comparación.
 
 En cada pull request, la comprobación `conventions` aplica las mismas reglas con [commitlint](https://commitlint.js.org/) al título y a cada commit, revisa el nombre y el destino de la rama, y pide que la descripción enlace el issue que resuelve. Si un commit no cumple, corrígelo con `git commit --amend` (o `git rebase -i` para los anteriores) y vuelve a enviar tu rama con `git push --force-with-lease`. Reescribir tu propia rama está permitido; reescribir `develop` o `main`, no.
 

@@ -64,10 +64,9 @@ clean: ## Delete what make generated: dist/, node_modules/ and .vite/ (vendor/ i
 help: ## List these commands
 	@awk -F ':.*## ' '/^[a-z]+:.*## /{printf "  make %-7s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 
-# Commit messages are checked as you commit, by the same rules as CI (.githooks/commit-msg).
-hooks:
-	@[ "$$(git config core.hooksPath)" = .githooks ] || { git config core.hooksPath .githooks 2>/dev/null \
-		&& echo "✔ From now on, git checks each commit message as you write it (.githooks/commit-msg)"; } || true
+hooks: ## Enable commit and push checks in this clone
+	@git config --local core.hooksPath .githooks
+	@echo "✔ Git commit and push checks enabled"
 
 need-node:
 	@$(call need,node,builds the site,Node.js 22 from https://nodejs.org)
