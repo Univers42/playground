@@ -20,17 +20,24 @@ Las reglas y los límites de puntuación están en la [guía de contribución](.
 
 ## Primeros pasos
 
-Clona tu copia, entra en la carpeta y ejecuta `make`. El comando genera la página y la sirve en <http://localhost:8000>.
+### Qué archivo cambiar
 
-| Comando | Acción |
+| Si quieres modificar | Edita |
 |:--|:--|
-| `make` | Construye y sirve el sitio. |
-| `make check` | Ejecuta las comprobaciones de la integración continua. |
-| `make docker` | Construye y sirve el sitio en Docker. |
-| `make docker-check` | Ejecuta las comprobaciones en Docker. |
-| `make help` | Muestra todas las órdenes. |
+| El texto, las secciones o la estructura del artículo | `napoleon.omd`. También puedes ajustar allí los estilos específicos de la página, en el bloque CSS del final. |
+| La cabecera, el pie, el fondo o los efectos de la página | `src/site.css`. |
+| Los colores, la tipografía y otros valores de los temas | `src/themes.css`. |
 
-La revisión local necesita `git`, Node.js 22, Python 3, Java 17 y `pipx`. Docker permite trabajar sin instalar estas herramientas. En Windows, usa el Subsistema de Windows para Linux.
+### Previsualizar tus cambios
+
+1. Clona tu copia del repositorio y entra en la carpeta: `cd playground`.
+2. Ejecuta `make`. Construye el sitio y lo sirve en <http://localhost:8000>; deja ese terminal abierto.
+3. Edita el archivo correspondiente de la tabla. Para ver los cambios, ejecuta `make build` en otro terminal y actualiza la página en el navegador.
+4. Cuando termines, vuelve al terminal del servidor y pulsa `Ctrl+C`.
+
+La primera ejecución puede descargar el motor y las herramientas necesarias. La previsualización local necesita las herramientas de control de versiones, Node.js 22 y Python 3. Si el puerto 8000 está ocupado, puedes elegir otro, por ejemplo `make PORT=8001`. En Windows, usa el Subsistema de Windows para Linux; también puedes ejecutar `make docker` si prefieres previsualizar con Docker.
+
+Para comprobar tus cambios antes de proponerlos, ejecuta `make check`. Consulta `make help` para ver todas las órdenes disponibles.
 
 ## Qué cuenta la página
 
