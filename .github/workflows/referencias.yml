@@ -11,6 +11,8 @@ on:
         value: ${{ jobs.leer.outputs.numeros }}
       problema:
         value: ${{ jobs.leer.outputs.problema }}
+      avisos:
+        value: ${{ jobs.leer.outputs.avisos }}
 
 permissions:
   contents: read
@@ -24,6 +26,7 @@ jobs:
     outputs:
       numeros: ${{ steps.enlaces.outputs.numeros }}
       problema: ${{ steps.enlaces.outputs.problema }}
+      avisos: ${{ steps.enlaces.outputs.avisos }}
     steps:
       # No se descarga ni se ejecuta código de la propuesta con este token.
       - id: enlaces
@@ -64,6 +67,7 @@ jobs:
           repo = os.environ["GITHUB_REPOSITORY"]
           numeros = []
           problema = ""
+          avisos = []
           def api(*args):
               return subprocess.run(["gh", "api", *args], capture_output=True, text=True, timeout=25)
 
@@ -80,20 +84,57 @@ jobs:
                   r"\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)[ \t]+#([0-9]+)\b",
                   "".join(lector.partes), re.I)))
 
+          def todas(ruta):
+              respuesta = api("--paginate", "--slurp", ruta)
+              respuesta.check_returncode()
+              return [elemento for pagina in json.loads(respuesta.stdout) for elemento in pagina]
+
+          def ejercicios():
+              """Número de ejercicio -> número de incidencia: el ejercicio 16 es la incidencia #63."""
+              mapa = {}
+              for incidencia in todas(f"repos/{repo}/issues?state=all&per_page=100"):
+                  marca = re.match(r"\[ejercicio 0*([0-9]+)\]", incidencia["title"], re.I)
+                  if marca and "pull_request" not in incidencia:
+                      mapa[marca.group(1)] = incidencia["number"]
+              return mapa
+
+          def pista(n, mapa):
+              return (f" Si haces el ejercicio {n}, enlaza su incidencia: Closes #{mapa[n]}."
+                      if n in mapa and str(mapa[n]) != n else "")
+
           def comprobar(numeros):
-              avisos = []
+              """El primer problema que bloquea, o nada; y los avisos que solo orientan."""
+              mapa = ejercicios()
+              fallos, avisos, validas = [], [], []
               for n in numeros:
                   respuesta = api(f"repos/{repo}/issues/{n}")
                   if respuesta.returncode:
                       if "(HTTP 404)" not in respuesta.stderr:
                           respuesta.check_returncode()
-                      avisos.append(f"La incidencia #{n} no existe en {repo}.")
-                  elif "pull_request" in json.loads(respuesta.stdout):
-                      avisos.append(f"El número #{n} corresponde a una solicitud de cambios.")
+                      fallos.append(f"La incidencia #{n} no existe en {repo}." + pista(n, mapa))
+                      continue
+                  incidencia = json.loads(respuesta.stdout)
+                  if "pull_request" in incidencia:
+                      fallos.append(f"El número #{n} corresponde a una solicitud de cambios." + pista(n, mapa))
+                  elif incidencia["state"] != "open":
+                      fallos.append(f"La incidencia #{n} está cerrada: elige una incidencia abierta.")
                   else:
-                      return ""
-              return (" ".join(avisos[:3]) + " Abre la incidencia del ejercicio y escribe Closes # seguido "
-                      "de su número en la descripción, fuera de comentarios y bloques de código.").strip()
+                      validas.append(n)
+                      if not re.match(r"\[ejercicio", incidencia["title"], re.I) and pista(n, mapa):
+                          avisos.append(f"La incidencia #{n} no es un ejercicio del taller." + pista(n, mapa))
+              for otra in todas(f"repos/{repo}/pulls?state=open&per_page=100"):
+                  if otra["number"] == pr["number"]:
+                      continue
+                  suyas = set(re.findall(r"\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)[ \t]+#([0-9]+)\b",
+                                         otra["body"] or "", re.I))
+                  for n in validas:
+                      if n in suyas:
+                          avisos.append(f"La solicitud #{otra['number']} de {otra['user']['login']} ya resuelve "
+                                        f"la incidencia #{n}. Habla con esa persona en la incidencia o elige otra.")
+              if validas:
+                  return "", avisos
+              return (" ".join(fallos[:3]) + " Abre la incidencia del ejercicio y escribe Closes # seguido "
+                      "de su número en la descripción, fuera de comentarios y bloques de código.").strip(), avisos
 
           try:
               numeros = referencias()
@@ -101,9 +142,10 @@ jobs:
               retorno = (rama == "main" and pr["base"]["ref"] == "develop"
                          and pr["head"]["repo"]["full_name"] == repo)
               if os.environ["VALIDAR"] == "true" and not retorno and not rama.startswith("release/"):
-                  problema = comprobar(numeros)
+                  problema, avisos = comprobar(numeros)
           except (ValueError, KeyError, OSError, subprocess.SubprocessError):
               problema = "No se pudo consultar la descripción o las incidencias en GitHub. Reintenta la comprobación."
           with open(os.environ["GITHUB_OUTPUT"], "a") as salida:
               print("numeros=" + " ".join(n for n in numeros if n in {"63", "69", "70"}), file=salida)
               print("problema=" + problema, file=salida)
+              print("avisos<<FIN_DE_AVISOS\n" + "\n".join(avisos) + "\nFIN_DE_AVISOS", file=salida)

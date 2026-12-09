@@ -32,7 +32,11 @@ jobs:
         env:
           RESULTADO: ${{ needs.referencias.result }}
           PROBLEMA: ${{ needs.referencias.outputs.problema }}
+          AVISOS: ${{ needs.referencias.outputs.avisos }}
         run: |
+          printf '%s\n' "$AVISOS" | while IFS= read -r aviso; do
+            [ -z "$aviso" ] || echo "::warning title=Taller::$aviso"
+          done
           if [ "$RESULTADO" != success ]; then
             echo "::error::No se pudo consultar GitHub. Reintenta la comprobación."
             exit 1
