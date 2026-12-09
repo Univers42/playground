@@ -83,3 +83,4 @@ Los organizadores no juegan, y cada acción cuenta solo hasta un tope, así que 
 ## Condiciones para contribuir
 
 Al enviar una contribución, confirmas que la has creado tú o que tienes permiso para enviarla. Las contribuciones están sujetas a la [LICENCIA](./LICENSE) del repositorio; el envío no transfiere los derechos de autor ni concede derechos distintos de los establecidos en ella.
+
