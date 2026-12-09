@@ -1,4 +1,4 @@
-import source from "../index.omd?raw";
+import source from "../napoleon.omd?raw";
 import { docsPreset } from "../vendor/markdown-engine/markdown/docsPreset.ts";
 import { parse } from "../vendor/markdown-engine/markdown/parser.ts";
 import { renderDocument } from "../vendor/markdown-engine/markdown/renderers/renderDocument.ts";

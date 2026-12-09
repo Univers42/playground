@@ -26,7 +26,7 @@ serve: build hooks ## Build the site and serve it on http://localhost:8000 (what
 	@echo "▶ Open http://localhost:$(PORT) in your browser. Ctrl+C stops the server; another port: make PORT=8001"
 	@python3 -m http.server $(PORT) --bind $(HOST) --directory dist
 
-build: need-node node_modules/vite/package.json vendor/markdown-engine ## Build dist/index.html from index.omd
+build: need-node node_modules/vite/package.json vendor/markdown-engine ## Build dist/index.html from napoleon.omd
 	@[ "$$(git -C vendor/markdown-engine rev-parse HEAD 2>/dev/null)" = "$(ENGINE_REF)" ] || echo "⚠ vendor/markdown-engine is not at $(ENGINE_REF), the commit CI builds with"
 	@node scripts/build.mjs
 

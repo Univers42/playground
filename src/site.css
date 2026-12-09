@@ -1,7 +1,7 @@
 /*
  * Page chrome only: header, footer, background and scroll effects. The article,
  * blocks included, is styled by the engine's stylesheet and by the css style
- * fence at the end of index.omd. Every colour is a --md-* variable.
+ * fence at the end of napoleon.omd. Every colour is a --md-* variable.
  */
 
 :root {

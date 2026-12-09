@@ -1,47 +1,48 @@
 # Playground: aprende GitHub jugando
 
-**Un repositorio de prácticas en el que cada contribución puntúa.** Abrir una incidencia, proponer un cambio, revisar el trabajo de otra persona o editar la wiki suma puntos en el [marcador](https://github.com/Univers42/playground/issues/33). Las comprobaciones automáticas contestan en uno o dos minutos y dicen qué corregir. Intentar engañarlas también forma parte del juego.
+**Un repositorio práctico en el que cada contribución suma puntos.** Abre una incidencia, propone un cambio, revisa el trabajo de otra persona o edita la wiki. Las comprobaciones automáticas responden en uno o dos minutos y muestran cómo corregir los errores.
 
 ## Por qué existe
 
-Lo construyó [LESdylan](https://github.com/LESdylan), de la comunidad [Univers42](https://github.com/Univers42), para el seminario sobre GitHub y la mentalidad DevOps que imparte junto con Seyed Mostafa Hashemian y Diego Barba en la Universidad Rey Juan Carlos: dos horas de charla y de ejercicios guiados para una treintena de estudiantes.
+Playground fue creado por [LESdylan](https://github.com/LESdylan), de la comunidad [Univers42](https://github.com/Univers42), para un seminario sobre GitHub y DevOps en la Universidad Rey Juan Carlos. El taller combina una breve explicación con ejercicios prácticos para aprender a colaborar.
 
-Explicar GitHub no basta: hay que equivocarse delante de una integración continua que contesta. Aquí equivocarse sale barato, porque cada error se ve al momento, llega con su solución y no rompe nada. Al terminar sabrás trabajar en equipo sobre un mismo proyecto: ramas, mensajes de confirmación claros, solicitudes de cambio, revisiones y comprobaciones automáticas.
+Aquí puedes practicar ramas, mensajes de confirmación, solicitudes de cambio, revisiones y comprobaciones automáticas sin poner en riesgo el proyecto. Cada error ofrece una respuesta inmediata y una forma de corregirlo.
 
 ## Cómo se juega
 
 1. Elige una incidencia abierta o abre la tuya.
-2. Haz tu copia del repositorio y crea una rama `feature/...` a partir de `develop`.
-3. Cambia lo que quieras: el texto, los estilos, el HTML o el Markdown.
-4. Propón el cambio a `develop` y escribe `Closes #<número>` en la descripción.
-5. Lee lo que dicen las comprobaciones, corrige y vuelve a enviarlo hasta que todo quede en verde.
+2. Crea una copia del repositorio y una rama `feature/...` a partir de `develop`.
+3. Modifica el texto, los estilos, el HTML o el Markdown.
+4. Abre una solicitud de cambio hacia `develop` e incluye `Closes #<número>` en la descripción.
+5. Corrige los problemas indicados por las comprobaciones hasta que pasen.
 
-Las reglas, los puntos y sus límites están en la [guía de contribución](.github/CONTRIBUTING.md#el-juego) y en la [wiki](https://github.com/Univers42/playground/wiki/Contribution-Game).
+Las reglas y los límites de puntuación están en la [guía de contribución](.github/CONTRIBUTING.md#el-juego) y en la [wiki](https://github.com/Univers42/playground/wiki/Contribution-Game).
 
 ## Primeros pasos
 
-Clona tu copia, entra en la carpeta y ejecuta `make`. La primera vez descarga el motor y las herramientas; después genera la página y la sirve en <http://localhost:8000>. Para verla necesitas `git`, Node.js 22 y Python 3. Para revisarla, también Java 17 y `pipx`.
+Clona tu copia, entra en la carpeta y ejecuta `make`. El comando genera la página y la sirve en <http://localhost:8000>.
 
-| Orden | Qué hace |
+| Comando | Acción |
 |:--|:--|
-| `make` | Genera la página y la sirve en tu equipo. |
-| `make check` | Pasa las comprobaciones de la integración continua y explica cómo corregir cada error. |
-| `make docker` | Hace lo mismo dentro de un contenedor, por si te falta alguna herramienta. |
+| `make` | Construye y sirve el sitio. |
+| `make check` | Ejecuta las comprobaciones de la integración continua. |
+| `make docker` | Construye y sirve el sitio en Docker. |
+| `make docker-check` | Ejecuta las comprobaciones en Docker. |
 | `make help` | Muestra todas las órdenes. |
 
-Si falta una herramienta, `make` dice cuál y dónde conseguirla. Si prefieres no instalar nada, basta con Docker: escribe `make docker` para ver la página y `make docker-check` para revisarla. La primera revisión tarda unos minutos, porque descarga el corrector LanguageTool. En Windows, trabaja dentro de WSL.
+La revisión local necesita `git`, Node.js 22, Python 3, Java 17 y `pipx`. Docker permite trabajar sin instalar estas herramientas. En Windows, usa el Subsistema de Windows para Linux.
 
 ## Qué cuenta la página
 
-La página publicada en <https://univers42.github.io/playground/> recorre la vida de Napoleón Bonaparte (1769–1821). Todo su contenido sale de `index.omd`, un único archivo de texto que el motor convierte en HTML maquetado.
+La página publicada en <https://univers42.github.io/playground/> presenta la vida de Napoleón Bonaparte (1769–1821). Todo el contenido procede de `napoleon.omd`, que el motor convierte en HTML.
 
 | Año | Punto de inflexión |
 |:---:|:--|
 | **1769** | Nace en Ajaccio, Córcega. |
 | **1799** | El golpe del 18 de brumario lo convierte en primer cónsul. |
-| **1804** | Código Civil y coronación imperial en Notre-Dame. |
+| **1804** | Promulga el Código Civil y es coronado emperador. |
 | **1815** | Waterloo pone fin a los Cien Días. |
-| **1821** | Muere en Santa Elena; en 1840 sus restos llegan a París. |
+| **1821** | Muere en Santa Elena. |
 
 La página no ofrece una marcha triunfal: junto a las reformas que perduraron, recuerda la censura, la guerra y el restablecimiento de la esclavitud en las colonias.
 

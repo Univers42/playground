@@ -65,7 +65,7 @@ ${article}
     </main>
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <span>Generado desde <code>index.omd</code> con <a href="https://github.com/Univers42/markdown-engine">MarkEngine</a>.</span>
+        <span>Generado desde <code>napoleon.omd</code> con <a href="https://github.com/Univers42/markdown-engine">MarkEngine</a>.</span>
         <span>Imagen: Jacques-Louis David, 1801 (dominio público).</span>
       </div>
     </footer>
@@ -87,7 +87,7 @@ ${article}
       copyFile(`${root}/src/theme.js`, `${output}/src/theme.js`),
     ],
   );
-  console.log("Generated dist/index.html from index.omd.");
+  console.log("Generated dist/index.html from napoleon.omd.");
 } finally {
   await server.close();
 }
