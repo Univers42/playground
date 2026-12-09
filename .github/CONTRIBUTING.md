@@ -81,3 +81,11 @@ Los organizadores no juegan, y cada acción cuenta solo hasta un tope, así que 
 ## Condiciones para contribuir
 
 Al enviar una contribución, confirmas que la has creado tú o que tienes permiso para enviarla. Las contribuciones están sujetas a la [LICENCIA](./LICENSE) del repositorio; el envío no transfiere los derechos de autor ni concede derechos distintos de los establecidos en ella.
+
+## Revisión antes de la fusión
+
+Abre el issue con el formulario que corresponda. Para corregir un dato histórico, cita el pasaje de la obra y la fuente que lo contradice. Para un fallo del marcador o de la página, incluye los pasos que permiten reproducirlo. En la pull request describe la comprobación que hiciste y su resultado.
+
+Tanto `main` como `develop` exigen dos aprobaciones, todas las conversaciones resueltas y las comprobaciones `gate`, `conventions` y `build` en verde con la rama al día. Una actualización del cambio invalida las aprobaciones anteriores. Alguien distinto de quien hizo el último envío debe aprobarlo. Los cambios en los controles de CI, los hooks, los scripts y las herramientas de construcción requieren también la aprobación de una persona indicada en `.github/CODEOWNERS`.
+
+El job `build` comprueba la sintaxis de los workflows con actionlint y ejecuta la autoprueba del marcador antes de construir la página. Las acciones de GitHub se fijan a un commit completo para que una etiqueta que cambie no altere el código que ejecuta CI.

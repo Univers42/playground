@@ -1,0 +1,25 @@
+name: Proponer una mejora
+description: Describe qué podrá hacer un lector o participante del seminario.
+title: "[Mejora] "
+body:
+  - type: textarea
+    id: necesidad
+    attributes:
+      label: Qué quiere hacer la persona
+      description: Sitúa el problema en una página, una actividad del juego o el flujo de contribución.
+    validations:
+      required: true
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: Cambio propuesto
+      description: Explica qué vería o haría la persona después del cambio.
+    validations:
+      required: true
+  - type: textarea
+    id: criterio
+    attributes:
+      label: Prueba de aceptación
+      description: Describe una acción y el resultado observable que darían la mejora por terminada.
+    validations:
+      required: true

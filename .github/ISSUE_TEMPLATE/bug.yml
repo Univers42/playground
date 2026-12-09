@@ -1,0 +1,25 @@
+name: Informar de un fallo
+description: Aísla un fallo de la página, el marcador o las comprobaciones.
+title: "[Fallo] "
+body:
+  - type: textarea
+    id: lugar
+    attributes:
+      label: Dónde ocurre
+      description: Indica la URL, el navegador o el comando y la versión de la herramienta.
+    validations:
+      required: true
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Pasos para reproducirlo
+      description: Empieza desde una página concreta o un clon limpio.
+    validations:
+      required: true
+  - type: textarea
+    id: resultado
+    attributes:
+      label: Resultado observado y esperado
+      description: Incluye el mensaje exacto o un enlace al job fallido y explica qué esperabas.
+    validations:
+      required: true

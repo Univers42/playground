@@ -29,24 +29,30 @@ jobs:
     needs: referencias
     if: always() && !cancelled()
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
       pages: read
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Validate proposed workflows and scoreboard logic
+        run: |
+          go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.7
+          python3 scripts/game.py --self-test
+          python3 scripts/orientacion.py --self-test
       - name: Download markdown engine
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: Univers42/markdown-engine
           ref: e2545f7071bf2b0ba71ce956dd0083ba16059fec
           path: vendor/markdown-engine
           persist-credentials: false
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
       # ponytail: no package.json/lock in git (by request); vite is pinned here instead.
@@ -54,7 +60,7 @@ jobs:
         run: npm install --no-save --no-package-lock vite@7.1.8
       - name: Configure GitHub Pages
         if: github.event_name != 'pull_request'
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
       - name: Build static site
         run: node scripts/build.mjs
       - name: Orientación para el ejercicio
@@ -68,13 +74,13 @@ jobs:
           python3 scripts/orientacion.py "$RUNNER_TEMP/articulo-base.omd" >> "$GITHUB_STEP_SUMMARY"
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
           path: dist
 
   deploy:
     # always(): on a push, referencias is skipped, and GitHub would skip every job further down the chain.
-    if: always() && github.event_name != 'pull_request' && needs.build.result == 'success'
+    if: always() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.build.result == 'success'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -86,4 +92,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
