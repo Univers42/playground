@@ -55,9 +55,10 @@ ${renderArticle()}
   await mkdir(`${output}/src`, { recursive: true });
   await Promise.all(
     [
-      ...["CONTRIBUTING.md", "SECURITY.md", "CODE_OF_CONDUCT.md", "SUPPORT.md", "LICENSE"].map(
-        (file) => copyFile(`${root}/${file}`, `${output}/${file}`),
+      ...["CONTRIBUTING.md", "SECURITY.md", "CODE_OF_CONDUCT.md", "SUPPORT.md"].map(
+        (file) => copyFile(`${root}/.github/${file}`, `${output}/${file}`),
       ),
+      copyFile(`${root}/LICENSE`, `${output}/LICENSE`),
       copyFile(`${root}/src/theme.js`, `${output}/src/theme.js`),
     ],
   );
