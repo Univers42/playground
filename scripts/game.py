@@ -65,10 +65,11 @@ def fetch(repo: str) -> dict:
         pages = gh("graphql", "-f", f"owner={owner}", "-f", f"name={name}", "-f", f"query={query}")
         data[connection] = [node for page in pages for node in page["data"]["repository"][connection]["nodes"]]
     data["forks"] = [fork["owner"] for page in gh(f"repos/{repo}/forks?per_page=100") for fork in page]
-    data["stars"] = [user for page in gh(f"repos/{repo}/stargazers?per_page=100") for user in page]
-    # A wiki edit leaves no trace in the API except the run of this workflow it triggered.
-    runs = gh(f"repos/{repo}/actions/workflows/game.yml/runs?event=gollum&per_page=100")
-    data["wiki"] = [{"id": run["id"], "actor": run["actor"]} for page in runs for run in page["workflow_runs"]]
+    # A wiki edit leaves no trace in the API, and a workflow's token may not list stargazers (HTTP 403):
+    # both are read from the runs of this workflow they triggered. Stars given before it existed do not count.
+    for key, event in (("stars", "watch"), ("wiki", "gollum")):
+        runs = gh(f"repos/{repo}/actions/workflows/game.yml/runs?event={event}&per_page=100")
+        data[key] = [{"id": run["id"], "actor": run["actor"]} for page in runs for run in page["workflow_runs"]]
     return data
 
 
@@ -98,7 +99,7 @@ def pr_actions(pr: dict) -> Iterator[tuple]:
 
 def actions(data: dict) -> Iterator[tuple]:
     yield from ((owner, "fork", 0) for owner in data["forks"])
-    yield from ((user, "star", 0) for user in data["stars"])
+    yield from ((run["actor"], "star", 0) for run in data["stars"])
     yield from ((run["actor"], "wiki", run["id"]) for run in data["wiki"])
     for issue in data["issues"]:
         yield from thread_actions(issue, "issue", "comment")
@@ -159,7 +160,7 @@ def self_test() -> int:
 
     data = {
         "forks": [{"type": "User", "login": "ana"}, {"type": "Organization", "login": "club"}],
-        "stars": [{"type": "User", "login": "ana"}, {"type": "User", "login": "Teacher"}],
+        "stars": [{"id": 0, "actor": {"type": "User", "login": login}} for login in ("ana", "ana", "Teacher")],
         "wiki": [{"id": i, "actor": {"type": "User", "login": "ana"}} for i in range(7)],
         "issues": [{"number": n, "author": user("leo"), "labels": {"nodes": [{"name": "hole-found"}] if n == 1 else []},
                     "comments": {"nodes": [{"author": user("ana")}] * 3 + [{"author": None}]}} for n in range(1, 9)],
