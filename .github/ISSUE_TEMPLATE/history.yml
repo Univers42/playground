@@ -1,0 +1,25 @@
+name: Corregir un dato histórico
+description: Contrasta una afirmación del artículo con una fuente identificable.
+title: "[Corrección histórica] "
+body:
+  - type: textarea
+    id: pasaje
+    attributes:
+      label: Pasaje que debe revisarse
+      description: Cita la frase y el título de la sección en napoleon.omd o en la página publicada.
+    validations:
+      required: true
+  - type: textarea
+    id: fuente
+    attributes:
+      label: Fuente y localización
+      description: Incluye autor, obra y página o un enlace al pasaje que respalda la corrección.
+    validations:
+      required: true
+  - type: textarea
+    id: cambio
+    attributes:
+      label: Redacción propuesta
+      description: Escribe la frase corregida y señala cualquier incertidumbre de la fuente.
+    validations:
+      required: true
