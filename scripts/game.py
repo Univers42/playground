@@ -19,20 +19,20 @@ from datetime import UTC, datetime
 
 # key: (points, items that count at most, badge, action). A cap stops farming; None means no cap.
 RULES = {
-    "fork": (1, 1, "🍴", "Fork the repository"),
-    "star": (1, 1, "⭐", "Star the repository"),
-    "issue": (2, 5, "📝", "Open an issue"),
-    "comment": (1, 10, "💬", "Comment on an issue or a pull request (once per thread)"),
-    "pr": (3, 5, "🔀", "Open a pull request"),
-    "caught": (2, 5, "🪤", "Get a pull request caught by a check (try to trick them)"),
-    "red_green": (5, 3, "🚦", "Turn a red pull request green"),
-    "merged": (10, None, "🏁", "Get a pull request merged"),
-    "review": (3, 5, "👀", "Review someone else's pull request (once per pull request)"),
-    "wiki": (2, 5, "📖", "Edit the wiki"),
-    "discussion": (2, 3, "🗣️", "Start a discussion"),
-    "reply": (1, 5, "🤝", "Comment in a discussion (once per discussion)"),
-    "answer": (5, None, "✅", "Write the accepted answer to a question"),
-    "hole": (15, None, "🕳️", "Find a hole in the checks: organizers add the label `hole-found`"),
+    "fork": (1, 1, "🍴", "Crear una copia del repositorio"),
+    "star": (1, 1, "⭐", "Marcar el repositorio con una estrella"),
+    "issue": (2, 5, "📝", "Abrir una incidencia"),
+    "comment": (1, 10, "💬", "Comentar una incidencia o solicitud de cambios (una vez por hilo)"),
+    "pr": (3, 5, "🔀", "Abrir una solicitud de cambios"),
+    "caught": (2, 5, "🪤", "Conseguir que una comprobación detecte un error en una propuesta"),
+    "red_green": (5, 3, "🚦", "Corregir una propuesta que tenía comprobaciones fallidas"),
+    "merged": (10, None, "🏁", "Conseguir que se fusione una solicitud de cambios"),
+    "review": (3, 5, "👀", "Revisar una solicitud ajena (una vez por solicitud)"),
+    "wiki": (2, 5, "📖", "Editar la wiki"),
+    "discussion": (2, 3, "🗣️", "Abrir un debate"),
+    "reply": (1, 5, "🤝", "Comentar en un debate (una vez por debate)"),
+    "answer": (5, None, "✅", "Escribir la respuesta aceptada a una pregunta"),
+    "hole": (15, None, "🕳️", "Detectar un fallo del control que la organización reconozca con la etiqueta `hole-found`"),
 }
 RED = {"FAILURE", "ERROR"}
 ACTOR = "author { __typename login }"
@@ -128,11 +128,11 @@ def points(actions: dict[str, set]) -> int:
 
 def render(seen: dict[str, dict[str, set]], repo_url: str, footer: str) -> str:
     board = sorted(seen.items(), key=lambda player: (-points(player[1]), player[0].lower()))
-    lines = ["# 🏆 Scoreboard", "",
-             "Every action that teaches you GitHub scores here. A bot rewrites this issue a few minutes after each "
-             f"action. How to play: [CONTRIBUTING]({repo_url}/blob/develop/.github/CONTRIBUTING.md#el-juego) and the "
+    lines = ["# 🏆 Clasificación", "",
+             "Las actividades del seminario suman puntos. Un bot actualiza esta incidencia unos minutos después de cada "
+             f"actividad. Consulta las [reglas del juego]({repo_url}/blob/develop/.github/CONTRIBUTING.md#el-juego) y la "
              f"[wiki]({repo_url}/wiki/Contribution-Game).", "",
-             "| Rank | Player | Points | Badges |", "|--:|---|--:|---|"]
+             "| Puesto | Participante | Puntos | Insignias |", "|--:|---|--:|---|"]
     rank, previous = 0, None
     for place, (login, actions) in enumerate(board, start=1):
         score = points(actions)
@@ -141,10 +141,10 @@ def render(seen: dict[str, dict[str, set]], repo_url: str, footer: str) -> str:
         badges = " ".join(badge for key, (_, _, badge, _) in RULES.items() if actions.get(key))
         lines.append(f"| {rank} | [{login}](https://github.com/{login}) | {score} | {badges} |")
     if not board:
-        lines.append("| | Nobody has played yet. Be the first. | | |")
-    lines += ["", "<details><summary>How points are counted</summary>", "",
-              "| Badge | Action | Points | Counted up to |", "|---|---|--:|--:|"]
-    lines += [f"| {badge} | {action} | {value} | {cap or 'no limit'} |" for value, cap, badge, action in RULES.values()]
+        lines.append("| | Aún no hay participantes. Anímate a jugar. | | |")
+    lines += ["", "<details><summary>Cómo se calculan los puntos</summary>", "",
+              "| Insignia | Actividad | Puntos | Máximo de veces |", "|---|---|--:|--:|"]
+    lines += [f"| {badge} | {action} | {value} | {cap or 'sin límite'} |" for value, cap, badge, action in RULES.values()]
     lines += ["", "</details>", "", footer]
     return "\n".join(lines) + "\n"
 
@@ -195,7 +195,7 @@ def main(argv: list[str]) -> int:
     repo, run = os.environ.get("GH_REPO", ""), os.environ.get("GITHUB_RUN_ID")
     repo_url = f"{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/{repo}"
     when = datetime.now(UTC).strftime("%Y-%m-%d %H:%M UTC")
-    footer = f"_Updated {when}" + (f" by [this run]({repo_url}/actions/runs/{run})._" if run else "._")
+    footer = f"_Actualizado el {when}" + (f" en [esta ejecución]({repo_url}/actions/runs/{run})._" if run else "._")
     try:
         sys.stdout.write(render(tally(fetch(repo), organizers), repo_url, footer))
     except (subprocess.SubprocessError, KeyError, ValueError) as error:
